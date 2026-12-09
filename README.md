@@ -6,7 +6,7 @@ Tell it your car and a part number, or describe a problem in plain words, and it
 
 ## Stack
 
-Nuxt 4, MongoDB Atlas vector search, OpenAI embeddings. The search and tooling build on [VectorRAGNuxt](https://github.com/ClarkGH/VectorRAGNuxt) [VERIFY repo URL].
+Nuxt 4, MongoDB Atlas vector search, OpenAI embeddings. The search and tooling build on [VectorRAGNuxt](https://github.com/ClarkGH/VectorRAGNuxt).
 
 ## Run it
 
