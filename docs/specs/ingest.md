@@ -32,7 +32,7 @@ Measured 2026-12-08:
 
 How the rows are shaped:
 - `RCL_CMPT_ID` covers **one vehicle**. Its rows repeat once per part number, so it can't be the grouping key.
-- A part number belongs to a vehicle, not to the whole campaign. A Honda fuel-pump campaign lists different pumps for the Accord and the Civic.
+- Part lists are **campaign-wide**. Every vehicle in a recall carries the same list (true for all 4,571 multi-vehicle search units with part numbers), so the data never says which part fits which vehicle.
 
 ## Pipeline
 
@@ -64,18 +64,20 @@ pnpm ingest
 | `_id` | `CAMPNO:COMPNAME` |
 | `campaign`, `component` | |
 | `vehicleKeys` | `["HONDA\|ACCORD\|2018", ...]`, the vector search filter |
-| `partFits` | `["HONDA\|ACCORD\|2018#17045T5RA00", ...]`: vehicle and normalized part, matched exactly |
+| `partKeys` | `["17045T5RA00", ...]`: normalized part numbers, matched exactly together with `vehicleKeys` |
 | `partNumbersRaw` | As NHTSA wrote them, for display |
 | `textHash`, `embedding`, `embeddingModel` | See [Embedding](#embedding) |
 | `runId` | The ingest run that last saw this doc |
 
 **`ingest_meta`**: one doc. `{ dataAsOf, runId, status: "running" | "complete", counts }`. `dataAsOf` comes from the download's `Last-Modified` header.
 
-Indexes: unique `_id`s, a multikey index on `partFits`, and the vector index on `embedding` with `vehicleKeys` as a filter field.
+Indexes: unique `_id`s, a multikey index on `partKeys`, and the vector index on `embedding` with `vehicleKeys` as a filter field. A part lookup queries `{ partKeys, vehicleKeys }` but indexes only `partKeys`: MongoDB can't put two array fields in one compound index.
 
 ## Part numbers
 
 The same normalizer runs on stored numbers and on what the user types, so `88810-aa500` finds `88810AA500`.
+
+A part match means **a recall covering your vehicle lists this part number**, not that the part fits your vehicle. The page and the MCP tool say it that way. A Civic owner who enters the Accord's pump number from the same recall gets that recall back.
 
 Rules, in order, each with a real example as a unit-test fixture:
 
@@ -125,7 +127,7 @@ Search (slice 2) refuses to run unless `status` is `complete`.
 
 ## Tests
 
-- **Unit:** row parsing (29 fields, rows with a wrong field count counted and skipped, dates), vehicle keys, every P rule with its fixture, text building and hashing, grouping (part numbers stay per vehicle).
+- **Unit:** row parsing (29 fields, rows with a wrong field count counted and skipped, dates), vehicle keys, every P rule with its fixture, text building and hashing, grouping (repeated rows, names that differ only in spacing, part numbers collected per search unit).
 - **Integration** (Atlas Local + the fake OpenAI from VectorRAGNuxt), on a ~40-row fixture cut from the real file (Accord, Camry, Elantra, Jetta):
   - The first run embeds each unique text once.
   - A second run makes zero embedding calls.
@@ -139,7 +141,7 @@ Search (slice 2) refuses to run unless `status` is `complete`.
 - [ ] Dry-run counts match the table above.
 - [ ] Clark has checked the 20 sample part keys.
 - [ ] Real run complete. Embedding calls ≈ unique texts ÷ 100.
-- [ ] Every `part` query in `eval/golden.json` has its expected campaigns in `partFits` (a script check, not search yet).
+- [ ] Every `part` query in `eval/golden.json` has its expected campaigns in `partKeys` for its vehicle (a script check, not search yet).
 - [ ] `pnpm check` and integration tests green.
 - [ ] The runbook has "Load the recall data".
 
