@@ -18,7 +18,9 @@
     "test": "vitest run tests/unit",
     "test:watch": "vitest tests/unit",
     "test:integration": "vitest run tests/integration",
-    "check": "pnpm lint && pnpm typecheck && pnpm test"
+    "check": "pnpm lint && pnpm typecheck && pnpm test",
+    "ingest:download": "node scripts/download.ts",
+    "ingest": "node --env-file-if-exists=.env scripts/ingest.ts"
   },
   "dependencies": {
     "@nuxt/ui": "^4.12.2",

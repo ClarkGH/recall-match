@@ -39,12 +39,20 @@ describe("createGrouper", () => {
         ]).matches.values();
         expect(match!.vehicleKeys.size).toBe(2);
         expect(match!.partNumbersRaw).toEqual(new Set(["17045-T5R-A00", "17045-T6N-A01"]));
+        expect(match!.partKeys).toEqual(new Set(["17045T5RA00", "17045T6NA01"]));
+    });
+
+    it("merges part keys from differently written fields", () => {
+        const [match] = group([row({ partNumbers: "88810-AA500" }), row({ year: "2019", partNumbers: "88810AA500 (Elantra)" })]).matches.values();
+        expect(match!.partNumbersRaw.size).toBe(2);
+        expect(match!.partKeys).toEqual(new Set(["88810AA500"]));
     });
 
     it("records nothing for a blank part-number field", () => {
         const [match] = group([row({ partNumbers: "  " })]).matches.values();
         expect(match!.vehicleKeys.size).toBe(1);
         expect(match!.partNumbersRaw.size).toBe(0);
+        expect(match!.partKeys.size).toBe(0);
     });
 
     it("makes one search unit per component in a campaign", () => {

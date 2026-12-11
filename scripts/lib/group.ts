@@ -1,5 +1,6 @@
 // Rows stream in one at a time; this folds them into campaigns and search
 // units (campaign x component name) without holding the file in memory.
+import { storedPartKeys } from "../../shared/utils/part-number.ts";
 import { vehicleKey } from "../../shared/utils/vehicle-key.ts";
 import type { RecallRow } from "./recall-rows.ts";
 
@@ -16,6 +17,7 @@ export type MatchGroup = {
     // Campaign-wide: NHTSA gives every vehicle in a recall the same part list, so
     // a part number can't show which vehicle it fits (docs/specs/ingest.md).
     partNumbersRaw: Set<string>;
+    partKeys: Set<string>;
 };
 
 export type GroupResult = {
@@ -61,11 +63,17 @@ export function createGrouper() {
         const id = matchId(row.campaign, row.component);
         let match = matches.get(id);
         if (!match) {
-            match = { id, campaign: row.campaign, component: row.component, vehicleKeys: new Set(), partNumbersRaw: new Set() };
+            match = {
+                id, campaign: row.campaign, component: row.component,
+                vehicleKeys: new Set(), partNumbersRaw: new Set(), partKeys: new Set(),
+            };
             matches.set(id, match);
         }
         match.vehicleKeys.add(vehicleKey({ make: row.make, model: row.model, year: row.year }));
-        if (row.partNumbersRaw.trim()) match.partNumbersRaw.add(row.partNumbersRaw);
+        if (row.partNumbersRaw.trim() && !match.partNumbersRaw.has(row.partNumbersRaw)) {
+            match.partNumbersRaw.add(row.partNumbersRaw);
+            for (const key of storedPartKeys(row.partNumbersRaw)) match.partKeys.add(key);
+        }
     }
 
     function result(): GroupResult {

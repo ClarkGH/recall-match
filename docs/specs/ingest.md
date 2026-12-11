@@ -2,7 +2,7 @@
 
 The matcher can only find recalls it has loaded. This step downloads NHTSA's public recall file, keeps the car recalls for model years 2015–2025, and stores them in MongoDB so they can be searched by part number or by a problem in plain words. Each piece of recall text is sent to OpenAI to be turned into a search vector once, and never again unless the text changes.
 
-**Status:** decided 2026-12-08 (O1–O4 settled by Clark). Not built.
+**Status:** decided 2026-12-08 (O1–O4 settled by Clark). Build steps 1–6 done 2026-12-10 (sample keys checked by Clark), except the one real embedding run, which waits on an OpenAI key.
 **Depends on:** slice 0 (repo copied from VectorRAGNuxt, `pnpm check` green).
 **Background:** ADR-001, data and search (local spike notes).
 
@@ -19,16 +19,20 @@ The matcher can only find recalls it has loaded. This step downloads NHTSA's pub
 
 Source: `https://static.nhtsa.gov/odi/ffdd/rcl/FLAT_RCL_POST_2010.zip`. One tab-separated text file (layout in NHTSA's `RCL.txt`), UTF-8, 29 fields per row.
 
-Measured 2026-12-08:
+Measured by `pnpm ingest --dry-run` on the 2026-12-10 file:
 
 | | Count |
 |---|---|
-| Rows in the file | 249,066 |
-| Vehicle rows, model years 2015–2025 | 160,297 |
-| Campaigns | 9,798 |
-| Campaign × component name (search docs) | ~11.8k |
-| Unique embedding texts | 11,790 (~1.4M tokens) |
-| Texts shared by more than one campaign | 10 |
+| Rows in the file | 249,128 |
+| Vehicle rows, model years 2015–2025 | 160,340 |
+| Campaigns | 9,801 |
+| Campaign × component name (search docs) | 11,805 |
+| Unique embedding texts | 10,189 (11,792 without the O1 strip) |
+| Texts shared by more than one campaign | 841 |
+| Search docs with part numbers / with no usable key | 6,124 / 703 (mostly "N/A") |
+| Distinct part keys | 10,700 |
+
+Many campaigns share a defect and differ only in the vehicle list, so stripping the opening sentence also cuts the embedding count by about 14%.
 
 How the rows are shaped:
 - `RCL_CMPT_ID` covers **one vehicle**. Its rows repeat once per part number, so it can't be the grouping key.
@@ -97,10 +101,10 @@ P4 keeps short letter groups like `P JXE` in `8W0857706 P JXE` (a VW suffix). P5
 
 ## Embedding
 
-- **Text:** component name, defect summary and consequence, cleaned with `cleanText` (copied from VectorRAGNuxt). The opening "X is recalling certain [vehicles]." sentence is removed first (O1).
-- **Hash:** SHA-256 of embedding model + dimensions + text. Changing the model changes every hash, so old vectors are never mixed with new ones.
+- **Text:** component name, defect summary and consequence, cleaned with `cleanText` (copied from VectorRAGNuxt). The opening "X is recalling certain [vehicles]." sentence is removed first (O1), unless it is the whole summary: then it holds the defect too, and stays.
+- **Hash:** SHA-256 of embedding model + dimensions + text. Changing the model changes every hash, so old vectors are never mixed with new ones. When a doc's hash changes, the same write removes its old vector.
 - **Once per unique text:** before calling OpenAI, ingest copies the vector from any doc that already has the same hash, from this run or an earlier one. Only hashes with no vector anywhere get embedded.
-- **Batches** of 100 texts, so about 118 requests for a first full load. [VERIFY] the free tier's embedding limits, and OpenAI's per-request input and token caps, before the real run.
+- **Batches** of 100 texts, so 102 requests for a first full load (10,189 texts; the longest is 2,070 characters). [VERIFY] the free tier's embedding limits, and OpenAI's per-request input and token caps, before the real run.
 - **Resume:** a daily-limit or quota error stops the run cleanly, with `status` still `running`. Running `pnpm ingest` again picks up the docs that still have no vector.
 - **Stale docs:** after a complete run, docs with an older `runId` are deleted.
 
@@ -128,7 +132,7 @@ Search (slice 2) refuses to run unless `status` is `complete`.
 ## Tests
 
 - **Unit:** row parsing (29 fields, rows with a wrong field count counted and skipped, dates), vehicle keys, every P rule with its fixture, text building and hashing, grouping (repeated rows, names that differ only in spacing, part numbers collected per search unit).
-- **Integration** (Atlas Local + the fake OpenAI from VectorRAGNuxt), on a ~40-row fixture cut from the real file (Accord, Camry, Elantra, Jetta):
+- **Integration** (Atlas Local + the fake OpenAI from VectorRAGNuxt), on a 54-row fixture cut from the real file (Accord, Civic, Camry, Elantra, Jetta). These cases are covered, along with stale cleanup, text that starts with `$`, and vector search filtered by vehicle:
   - The first run embeds each unique text once.
   - A second run makes zero embedding calls.
   - Changing one summary re-embeds one text.
@@ -138,10 +142,10 @@ Search (slice 2) refuses to run unless `status` is `complete`.
 
 ## Done when
 
-- [ ] Dry-run counts match the table above.
+- [x] Dry-run counts match the table above.
 - [ ] Clark has checked the 20 sample part keys.
 - [ ] Real run complete. Embedding calls ≈ unique texts ÷ 100.
-- [ ] Every `part` query in `eval/golden.json` has its expected campaigns in `partKeys` for its vehicle (a script check, not search yet).
+- [x] Every `part` query in `eval/golden.json` has its expected campaigns in `partKeys` for its vehicle (a script check, not search yet). The dry run prints it: 12/12.
 - [ ] `pnpm check` and integration tests green.
 - [ ] The runbook has "Load the recall data".
 
@@ -151,7 +155,7 @@ Search (slice 2) refuses to run unless `status` is `complete`.
 2. Part normalizer, P1–P8, with fixtures.
 3. Download script and unzip stream with caps (R1–R3).
 4. Dry-run report on the real file. **Stop for Clark's check.**
-5. Mongo writes, indexes and stale cleanup (fake OpenAI).
+5. Mongo writes, indexes and stale cleanup. Done: vectors are set by the test until step 6.
 6. Embedding: dedupe, batches, resume (fake first), then the one real run.
 7. Docs: runbook and README line.
 
@@ -168,4 +172,4 @@ Settled by Clark 2026-12-08.
 
 ## Dependencies
 
-No new packages. Needs `unzip` on the PATH and Docker for Atlas Local. Uses Node's `readline`, `crypto` and `child_process`.
+No new packages. Needs `unzip` on the PATH (and `zip` for the unit tests) and Docker for Atlas Local. Uses Node's `readline`, `crypto` and `child_process`.
