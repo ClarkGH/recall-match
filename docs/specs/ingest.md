@@ -2,7 +2,7 @@
 
 The matcher can only find recalls it has loaded. This step downloads NHTSA's public recall file, keeps the car recalls for model years 2015–2025, and stores them in MongoDB so they can be searched by part number or by a problem in plain words. Each piece of recall text is sent to OpenAI to be turned into a search vector once, and never again unless the text changes.
 
-**Status:** decided 2026-12-08 (O1–O4 settled by Clark). Build steps 1–6 done; the real load completed 2026-12-11. Step 7 (docs) is left.
+**Status:** decided 2026-12-08 (O1–O4 settled by Clark). Built 2026-12-10/11; the real load completed 2026-12-11. Procedures: [runbook](../runbook.md).
 **Depends on:** slice 0 (repo copied from VectorRAGNuxt, `pnpm check` green).
 **Background:** ADR-001, data and search (local spike notes).
 
@@ -147,7 +147,7 @@ Search (slice 2) refuses to run unless `status` is `complete`.
 - [x] Real run complete. Embedding calls ≈ unique texts ÷ 100 (102 calls, 10,189 texts, 135 s).
 - [x] Every `part` query in `eval/golden.json` has its expected campaigns in `partKeys` for its vehicle (a script check, not search yet). The dry run prints it: 12/12.
 - [x] `pnpm check` and integration tests green.
-- [ ] The runbook has "Load the recall data".
+- [x] The runbook has "Load the recall data".
 
 ## Build plan
 
