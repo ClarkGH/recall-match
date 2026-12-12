@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { embeddingText, stripOpening, textHash } from "../../scripts/lib/embedding-text.ts";
+import { embeddingText, textHash } from "../../scripts/lib/embedding-text.ts";
+import { stripOpening } from "../../shared/utils/recall-summary.ts";
 
 describe("stripOpening", () => {
     it("removes the opening recalling sentence", () => {

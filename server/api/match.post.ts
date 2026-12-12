@@ -18,7 +18,7 @@ export default defineEventHandler(async (event): Promise<MatchResponse> => {
     try {
         const db = await getDb();
         const { wordsBudgetPerDay } = useRuntimeConfig(event);
-        return await matchRecalls(db, getOpenAI(), input, () => takeWordsBudget(db, Number(wordsBudgetPerDay)));
+        return await matchRecalls(db, getOpenAI, input, () => takeWordsBudget(db, Number(wordsBudgetPerDay)));
     } catch (err) {
         if (err instanceof BudgetSpentError) throw createError({ statusCode: 429, statusMessage: err.message });
         if (err instanceof MatchInputError) throw createError({ statusCode: 400, statusMessage: err.message });

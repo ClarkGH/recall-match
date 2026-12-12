@@ -86,3 +86,51 @@ Until then the data stays marked as loading (`running`).
 
 1. Edit `EMBEDDING_MODEL` and, if it changed, `EMBEDDING_DIMENSIONS` in [`shared/utils/embedding.ts`](../shared/utils/embedding.ts). Ingest and search both read them there, so they can't drift apart.
 2. `pnpm ingest`. Every text is embedded again, because the model is part of each text's hash. If the size changed, the vector index is rebuilt.
+
+## Deploy
+
+**When:** first deploy, or after a new load. The app runs on Google Cloud Run (one container, scales to zero) against a MongoDB Atlas Free cluster. Why these: [specs/mcp.md](specs/mcp.md#deploy-5b-cuttable).
+
+The data is copied from local Mongo, so a deploy makes no OpenAI requests. It's about 250 MB of the Free cluster's 0.5 GB.
+
+### 1. Atlas
+
+1. Create a Free cluster on Google Cloud, near the Cloud Run region (Iowa for `us-central1`), and a database user.
+2. Copy the data. The URI ends in `/recall_match`:
+
+   ```sh
+   docker compose exec -T -e ATLAS_URI="<atlas uri>" mongo sh -c \
+     'mongodump --archive --db recall_match --excludeCollection usage | mongorestore --archive --drop --uri "$ATLAS_URI"'
+   ```
+
+3. `NUXT_MONGODB_URI="<atlas uri>" pnpm db:indexes`. Waits until the vector index is ready.
+4. `NUXT_MONGODB_URI="<atlas uri>" pnpm eval run --label atlas`, then `pnpm eval compare` against the latest local run. The rankings should match, apart from tiny drift.
+
+### 2. Cloud Run
+
+Secrets live in Secret Manager, never in the image (`.dockerignore` leaves `.env` out).
+
+```sh
+printf '%s' "<atlas uri>"   | gcloud secrets create recall-mongodb-uri --data-file=-
+printf '%s' "<openai key>"  | gcloud secrets create recall-openai-key --data-file=-
+printf '%s' "<token lines>" | gcloud secrets create recall-mcp-tokens --data-file=-
+
+gcloud run deploy recall-match --source . --region us-central1 \
+  --allow-unauthenticated --max-instances 1 --min-instances 0 --memory 512Mi \
+  --set-secrets NUXT_MONGODB_URI=recall-mongodb-uri:latest,NUXT_OPENAI_KEY=recall-openai-key:latest,NUXT_MCP_TOKENS=recall-mcp-tokens:latest
+```
+
+Then allow the service's own host name, which the deploy prints:
+
+```sh
+gcloud run services update recall-match --region us-central1 --update-env-vars NUXT_PUBLIC_HOSTS=<host>
+```
+
+**Why one instance:** per-token limits are counted in memory. The daily budget is in Mongo, so it holds either way.
+
+### 3. Check
+
+- The page and `/evals` load at `https://<host>`.
+- `/mcp` without a token: 401. With one, from another machine: `claude mcp add --transport http recall-match https://<host>/mcp --header "Authorization: Bearer <token>"`, then ask it about a 2018 Honda Accord fuel pump recall.
+
+**Changing tokens later:** add a new version of `recall-mcp-tokens` and redeploy (`gcloud run deploy` with the same flags).

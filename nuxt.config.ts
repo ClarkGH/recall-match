@@ -27,6 +27,8 @@ export default defineNuxtConfig({
         wordsBudgetPerDay: 300,
         // A2: "name:sha256hex,…", from `pnpm mcp:token`. Empty means no token works.
         mcpTokens: "",
+        // A6: NUXT_PUBLIC_HOSTS, the deployed host names, comma-separated. Empty: localhost only.
+        publicHosts: "",
         public: {},
     },
 

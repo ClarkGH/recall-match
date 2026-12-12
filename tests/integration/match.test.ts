@@ -24,7 +24,7 @@ describe("matchRecalls", () => {
     let db: Db;
     let fake: FakeOpenAI;
     let openai: OpenAI;
-    const match = (vehicle: typeof ACCORD, query: string) => matchRecalls(db, openai, { vehicle, query }, async () => {});
+    const match = (vehicle: typeof ACCORD, query: string) => matchRecalls(db, () => openai, { vehicle, query }, async () => {});
 
     async function callsDuring(run: () => Promise<unknown>) {
         const before = fake.calls();
@@ -124,16 +124,16 @@ describe("matchRecalls", () => {
         const counting = async () => {
             hooks += 1;
         };
-        await matchRecalls(db, openai, { vehicle: ACCORD, query: "17045-T5R-A00" }, counting);
+        await matchRecalls(db, () => openai, { vehicle: ACCORD, query: "17045-T5R-A00" }, counting);
         expect(hooks).toBe(0);
-        await matchRecalls(db, openai, { vehicle: ACCORD, query: "engine stalls" }, counting);
+        await matchRecalls(db, () => openai, { vehicle: ACCORD, query: "engine stalls" }, counting);
         expect(hooks).toBe(1);
 
         const refuse = async () => {
             throw new BudgetSpentError("spent");
         };
-        expect(await callsDuring(() => expect(matchRecalls(db, openai, { vehicle: ACCORD, query: "engine stalls" }, refuse)).rejects.toThrow(BudgetSpentError))).toBe(0);
-        expect((await matchRecalls(db, openai, { vehicle: ACCORD, query: "17045-T5R-A00" }, refuse)).via).toBe("part");
+        expect(await callsDuring(() => expect(matchRecalls(db, () => openai, { vehicle: ACCORD, query: "engine stalls" }, refuse)).rejects.toThrow(BudgetSpentError))).toBe(0);
+        expect((await matchRecalls(db, () => openai, { vehicle: ACCORD, query: "17045-T5R-A00" }, refuse)).via).toBe("part");
     });
 
     it("counts the words budget per UTC day", async () => {

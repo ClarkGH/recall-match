@@ -2,7 +2,7 @@
 
 AI assistants such as Claude can call the matcher as a tool over MCP (Model Context Protocol). The assistant passes a car and a part number or problem, and gets back the same recalls the search page shows, with the same "no match isn't proof" warning. Calls need a token Clark hands out, and plain-words searches share a daily budget, because each one spends an OpenAI request.
 
-**Status:** 5a built 2026-12-12; decisions M1–M7 as recommended. Waiting on Clark's check with Claude Code. 5b (deploy) not started.
+**Status:** 5a built 2026-12-12; decisions M1–M7 as recommended. 5b ready to deploy (container tested locally); waiting on Clark's accounts.
 **Depends on:** slice 2 (match core). ADR-002 (hosting and access).
 
 ## Scope
@@ -47,12 +47,14 @@ An MCP client outside this machine calls `match_recalls` with a token. Without a
 
 | Step | What |
 |---|---|
-| Data | Copy the loaded collections from local Mongo to Atlas M0 (`mongodump` / `mongorestore`), then create the indexes. No re-embedding. |
-| Container | `node .output/server/index.mjs` on Cloud Run, max 1 instance (per-token limits are in memory), min 0. |
+| Data | Copy the loaded collections from local Mongo to an Atlas Free cluster (`mongodump` / `mongorestore`), then `pnpm db:indexes`. No re-embedding. About 250 MB of the 0.5 GB limit. |
+| Check | An eval run against Atlas, compared with the local one, proves the same search runs there. |
+| Container | `Dockerfile`, built from source; `node .output/server/index.mjs` on Cloud Run, max 1 instance (per-token limits are in memory), min 0. |
 | Secrets | Mongo URI, OpenAI key, token hashes from Secret Manager. |
-| Needs Clark | Google Cloud and Atlas accounts, billing, creating secrets. |
+| Host | `NUXT_PUBLIC_HOSTS` names the deployed host (A6). |
+| Needs Clark | Google Cloud and Atlas accounts, billing, creating secrets, running the commands. |
 
-[VERIFY] at deploy time: Atlas M0 vector search support and limits (storage is ~150 MB of vectors), Cloud Run free tier, `exact: true` on Atlas.
+Checked 2026-12-12: Atlas Free clusters allow 3 search or vector indexes and 0.5 GB including indexes; Cloud Run's free tier is 2M requests and 240k vCPU-seconds a month. Steps: [runbook](../runbook.md#deploy).
 
 ## Build plan
 

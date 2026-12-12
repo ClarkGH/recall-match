@@ -22,7 +22,8 @@
     "ingest:download": "node scripts/download.ts",
     "ingest": "node --env-file-if-exists=.env scripts/ingest.ts",
     "eval": "node --env-file-if-exists=.env scripts/eval.ts",
-    "mcp:token": "node scripts/mcp-token.ts"
+    "mcp:token": "node scripts/mcp-token.ts",
+    "db:indexes": "node --env-file-if-exists=.env scripts/db-indexes.ts"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",

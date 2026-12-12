@@ -12,7 +12,7 @@ export default defineEventHandler(async (event) => {
 
     const response = await handleMcpRequest(toWebRequest(event), {
         getDb,
-        openai: getOpenAI(),
+        getOpenAI,
         tokens: parsed.tokens,
         limiter,
         wordsBudgetPerDay: Number(config.wordsBudgetPerDay),

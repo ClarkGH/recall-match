@@ -142,10 +142,11 @@ export async function searchRecalls(db: Db, { vehicle, query }: MatchRequest, em
 }
 
 // beforeEmbed runs only on the words path, right before the paid call: budgets and limits go there.
-export async function matchRecalls(db: Db, openai: OpenAI, request: MatchRequest, beforeEmbed: () => Promise<void>): Promise<MatchResponse> {
+// getOpenAI too: the client throws on a missing key, which mustn't break part-number searches.
+export async function matchRecalls(db: Db, getOpenAI: () => OpenAI, request: MatchRequest, beforeEmbed: () => Promise<void>): Promise<MatchResponse> {
     const { dataAsOf, via, docs } = await searchRecalls(db, request, async (query) => {
         await beforeEmbed();
-        const [vector] = await embedTexts(openai, [query]);
+        const [vector] = await embedTexts(getOpenAI(), [query]);
         if (!vector) throw new Error("Embedding API returned no vector");
         return vector;
     });

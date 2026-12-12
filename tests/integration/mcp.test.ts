@@ -31,7 +31,7 @@ describe("MCP endpoint", () => {
 
     const deps = (over: Partial<McpDeps> = {}): McpDeps => ({
         getDb: async () => db,
-        openai,
+        getOpenAI: () => openai,
         tokens: parseTokenConfig(`tester:${hashToken("good-token")}`),
         limiter: createTokenLimiter(),
         wordsBudgetPerDay: 1000,
@@ -129,7 +129,7 @@ describe("MCP endpoint", () => {
         const client = await connect(deps());
         let result: ToolResult | undefined;
         expect(await callsDuring(async () => (result = await call(client, "match_recalls", { ...ACCORD, query: "engine stalls" })))).toBe(1);
-        const page = await matchRecalls(db, openai, { vehicle: ACCORD, query: "engine stalls" }, async () => {});
+        const page = await matchRecalls(db, () => openai, { vehicle: ACCORD, query: "engine stalls" }, async () => {});
         const { note, ...rest } = result!.structuredContent!;
         expect(rest).toEqual(page);
         expect(note).toBeTypeOf("string");
@@ -188,6 +188,15 @@ describe("MCP endpoint", () => {
         const result = await call(client, "list_vehicles", {});
         expect(result).toMatchObject({ isError: true, content: [{ text: "Recall search is unavailable right now." }] });
         expect(logs.at(-1)).toBe("list_vehicles failed: mongodb://***@host");
+        await client.close();
+    });
+    it("serves part numbers and the vehicle list when the OpenAI client can't be made", async () => {
+        const client = await connect(deps({ getOpenAI: () => {
+            throw new Error("Missing credentials");
+        } }));
+        expect((await call(client, "match_recalls", { ...ACCORD, query: "17045-T5R-A00" })).structuredContent).toMatchObject({ via: "part" });
+        expect((await call(client, "list_vehicles", {})).isError).toBeFalsy();
+        expect(await call(client, "match_recalls", { ...ACCORD, query: "engine stalls" })).toMatchObject({ isError: true, content: [{ text: "Recall search is unavailable right now." }] });
         await client.close();
     });
 });

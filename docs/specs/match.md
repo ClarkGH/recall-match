@@ -86,7 +86,7 @@ No scores in the response (VectorRAGNuxt's lesson: a precise-looking number misl
 
 - Three searchable selects, each loaded after the one before. Under them: "Not listed? NHTSA's file has no car recalls for it from 2015–2025. Check your VIN at nhtsa.gov/recalls."
 - One text box: "Part number or what's wrong".
-- Each result: campaign number, components, summary, consequence, remedy, date, and a strength label. No per-recall NHTSA link: nhtsa.gov refuses scripted requests, so the URL format couldn't be checked. The page links to nhtsa.gov/recalls, which searches by campaign number or VIN.
+- Each result: campaign number, components, summary, consequence, remedy, date, and a strength label. The page drops the summary's opening "X is recalling certain [vehicles]" sentence (the O1 rule, `shared/utils/recall-summary.ts`), since the owner already picked the vehicle; the API and MCP tool keep the full text. No per-recall NHTSA link: nhtsa.gov refuses scripted requests, so the URL format couldn't be checked. The page links to nhtsa.gov/recalls, which searches by campaign number or VIN.
 - **Advisories first and loud:** `doNotDrive` → "NHTSA: do not drive this vehicle until it's repaired." `parkOutside` → "NHTSA: park it outside, away from buildings, until it's repaired."
 - Always, under the results: "Data as of {date}. Confirm with your VIN at nhtsa.gov/recalls."
 - No match: "No recall in our copy of NHTSA's data matched this. That doesn't mean your vehicle has no recall: this search can miss, and the data is from {date}. Check your VIN at nhtsa.gov/recalls." (O5). **Never cut** (spike cut line).
@@ -102,7 +102,7 @@ Carried over from VectorRAGNuxt's search spec, renumbered:
 | R3 | No CORS headers. |
 | R4 | Clients get a generic 502; the server logs `error.message` only, never queries. |
 | R5 | Text renders with `{{ }}` only; `vue/no-v-html` is a lint error. |
-| R6 | Localhost only, as now (`local-only` middleware). Public access, auth and a daily embedding budget are slice 5. |
+| R6 | Host check (`host-check` middleware): localhost and the deployed host names (`NUXT_PUBLIC_HOSTS`, slice 5 A6). Plain-words searches share the daily budget (A4). |
 
 ## Tests
 

@@ -1,0 +1,14 @@
+node_modules
+.output
+.nuxt
+.nitro
+.cache
+.data
+data
+.env
+.env.*
+.claude
+.git
+tests
+docs
+*.log

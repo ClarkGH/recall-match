@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { MatchResponse, RecallResult } from "#shared/types/match";
 import { MATCH_LABEL } from "#shared/utils/match-strength";
+import { stripOpening } from "#shared/utils/recall-summary";
 
 const NHTSA_RECALLS = "https://www.nhtsa.gov/recalls";
 
@@ -229,7 +230,7 @@ function strengthColor(result: RecallResult) {
                         · {{ formatDate(result.receivedDate) }}
                     </template>
                 </p>
-                <p>{{ result.summary }}</p>
+                <p>{{ stripOpening(result.summary) }}</p>
                 <p v-if="result.consequence">
                     <span class="font-medium">Risk:</span> {{ result.consequence }}
                 </p>

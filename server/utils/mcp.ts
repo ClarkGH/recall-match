@@ -13,7 +13,7 @@ import { getVehicleCatalog } from "./vehicles.ts";
 
 export type McpDeps = {
     getDb: () => Promise<Db>;
-    openai: OpenAI;
+    getOpenAI: () => OpenAI;
     tokens: TokenEntry[];
     limiter: TokenLimiter;
     wordsBudgetPerDay: number;
@@ -73,7 +73,7 @@ async function completeCatalog(db: Db) {
 }
 
 export function createMcpServer(deps: McpDeps, token: string) {
-    const { getDb, openai, limiter, wordsBudgetPerDay, log = (m) => console.error(m) } = deps;
+    const { getDb, getOpenAI, limiter, wordsBudgetPerDay, log = (m) => console.error(m) } = deps;
     const server = new McpServer({ name: "recall-match", version: "1.0.0" });
 
     // A7: the client gets a fixed message; the log gets the error text, never the input or secrets.
@@ -115,7 +115,7 @@ export function createMcpServer(deps: McpDeps, token: string) {
             try {
                 const request = parseMatchBody(args);
                 const db = await getDb();
-                const response = await matchRecalls(db, openai, request, async () => {
+                const response = await matchRecalls(db, getOpenAI, request, async () => {
                     const words = limiter.words(token);
                     if (!words.ok) throw new LimitError(words.message);
                     await takeWordsBudget(db, wordsBudgetPerDay);
