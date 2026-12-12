@@ -3,7 +3,8 @@
 import type { AnyBulkWriteOperation } from "mongodb";
 import OpenAI from "openai";
 import { EMBEDDING_DIMENSIONS, EMBEDDING_MODEL, embedTexts } from "../../shared/utils/embedding.ts";
-import type { Collections, EmbeddingTexts, MatchDoc } from "./store.ts";
+import type { Collections, MatchDoc } from "../../shared/utils/recall-db.ts";
+import type { EmbeddingTexts } from "./store.ts";
 
 export const EMBED_BATCH_SIZE = 100;
 

@@ -1,0 +1,2422 @@
+{
+  "format": 1,
+  "label": "tuned",
+  "ranAt": "2026-12-11T19:21:42.496Z",
+  "dataAsOf": "2026-12-10T08:04:06.000Z",
+  "embeddingModel": "text-embedding-3-small",
+  "goldenVersion": 2,
+  "unreviewed": 45,
+  "cutoffs": {
+    "possible": 0.6782,
+    "strong": 0.6865
+  },
+  "queries": [
+    {
+      "id": "HONDA|ACCORD|2018 :: 17045-T5R-A00",
+      "kind": "part",
+      "split": "test",
+      "via": "part",
+      "expected": {
+        "20V314000": 2
+      },
+      "ranked": [
+        {
+          "campaign": "20V314000",
+          "score": 1,
+          "grade": 2
+        }
+      ],
+      "shown": [
+        "20V314000"
+      ],
+      "metrics": {
+        "exact": true
+      }
+    },
+    {
+      "id": "HONDA|ACCORD|2018 :: 17045-t5r-a00",
+      "kind": "part",
+      "split": "test",
+      "via": "part",
+      "expected": {
+        "20V314000": 2
+      },
+      "ranked": [
+        {
+          "campaign": "20V314000",
+          "score": 1,
+          "grade": 2
+        }
+      ],
+      "shown": [
+        "20V314000"
+      ],
+      "metrics": {
+        "exact": true
+      }
+    },
+    {
+      "id": "HONDA|CIVIC|2018 :: 17045-T5R-A00",
+      "kind": "part",
+      "split": "test",
+      "via": "part",
+      "expected": {
+        "20V314000": 2
+      },
+      "ranked": [
+        {
+          "campaign": "20V314000",
+          "score": 1,
+          "grade": 2
+        }
+      ],
+      "shown": [
+        "20V314000"
+      ],
+      "metrics": {
+        "exact": true
+      }
+    },
+    {
+      "id": "HYUNDAI|ELANTRA|2021 :: 88810AA500",
+      "kind": "part",
+      "split": "test",
+      "via": "part",
+      "expected": {
+        "21V796000": 2,
+        "22V218000": 2,
+        "22V354000": 2
+      },
+      "ranked": [
+        {
+          "campaign": "21V796000",
+          "score": 1,
+          "grade": 2
+        },
+        {
+          "campaign": "22V218000",
+          "score": 1,
+          "grade": 2
+        },
+        {
+          "campaign": "22V354000",
+          "score": 1,
+          "grade": 2
+        }
+      ],
+      "shown": [
+        "21V796000",
+        "22V218000",
+        "22V354000"
+      ],
+      "metrics": {
+        "exact": true
+      }
+    },
+    {
+      "id": "TOYOTA|RAV4|2019 :: 44250-0R011",
+      "kind": "part",
+      "split": "test",
+      "via": "part",
+      "expected": {
+        "20V373000": 2
+      },
+      "ranked": [
+        {
+          "campaign": "20V373000",
+          "score": 1,
+          "grade": 2
+        }
+      ],
+      "shown": [
+        "20V373000"
+      ],
+      "metrics": {
+        "exact": true
+      }
+    },
+    {
+      "id": "VOLKSWAGEN|JETTA|2019 :: 5Q1 905 865",
+      "kind": "part",
+      "split": "test",
+      "via": "part",
+      "expected": {
+        "23V604000": 2
+      },
+      "ranked": [
+        {
+          "campaign": "23V604000",
+          "score": 1,
+          "grade": 2
+        }
+      ],
+      "shown": [
+        "23V604000"
+      ],
+      "metrics": {
+        "exact": true
+      }
+    },
+    {
+      "id": "VOLKSWAGEN|JETTA|2019 :: 5Q0614517DS",
+      "kind": "part",
+      "split": "test",
+      "via": "part",
+      "expected": {
+        "22V815000": 2
+      },
+      "ranked": [
+        {
+          "campaign": "22V815000",
+          "score": 1,
+          "grade": 2
+        }
+      ],
+      "shown": [
+        "22V815000"
+      ],
+      "metrics": {
+        "exact": true
+      }
+    },
+    {
+      "id": "TESLA|MODEL 3|2020 :: 1109912-00-A",
+      "kind": "part",
+      "split": "test",
+      "via": "part",
+      "expected": {
+        "21V835000": 2
+      },
+      "ranked": [
+        {
+          "campaign": "21V835000",
+          "score": 1,
+          "grade": 2
+        }
+      ],
+      "shown": [
+        "21V835000"
+      ],
+      "metrics": {
+        "exact": true
+      }
+    },
+    {
+      "id": "NISSAN|ALTIMA|2019 :: 28442 6CA0A",
+      "kind": "part",
+      "split": "test",
+      "via": "part",
+      "expected": {
+        "23V628000": 2
+      },
+      "ranked": [
+        {
+          "campaign": "23V628000",
+          "score": 1,
+          "grade": 2
+        }
+      ],
+      "shown": [
+        "23V628000"
+      ],
+      "metrics": {
+        "exact": true
+      }
+    },
+    {
+      "id": "FORD|ESCAPE|2020 :: NX61-2D251-BNA",
+      "kind": "part",
+      "split": "test",
+      "via": "part",
+      "expected": {
+        "25V693000": 2
+      },
+      "ranked": [
+        {
+          "campaign": "25V693000",
+          "score": 1,
+          "grade": 2
+        }
+      ],
+      "shown": [
+        "25V693000"
+      ],
+      "metrics": {
+        "exact": true
+      }
+    },
+    {
+      "id": "HONDA|ACCORD|2018 :: 44250-0R011",
+      "kind": "none",
+      "split": "test",
+      "via": "none",
+      "expected": {},
+      "ranked": [],
+      "shown": [],
+      "metrics": {
+        "quiet": true
+      }
+    },
+    {
+      "id": "HONDA|ACCORD|2018 :: 12345-ABC-000",
+      "kind": "none",
+      "split": "test",
+      "via": "none",
+      "expected": {},
+      "ranked": [],
+      "shown": [],
+      "metrics": {
+        "quiet": true
+      }
+    },
+    {
+      "id": "HONDA|ACCORD|2018 :: engine just died on the highway",
+      "kind": "problem",
+      "split": "tune",
+      "via": "words",
+      "expected": {
+        "20V314000": 2,
+        "23V858000": 2
+      },
+      "ranked": [
+        {
+          "campaign": "20V314000",
+          "score": 0.7025012969970703,
+          "grade": 2
+        },
+        {
+          "campaign": "23V858000",
+          "score": 0.6984459161758423,
+          "grade": 2
+        },
+        {
+          "campaign": "20V771000",
+          "score": 0.6311237812042236,
+          "grade": 0
+        },
+        {
+          "campaign": "26V332000",
+          "score": 0.624710202217102,
+          "grade": 0
+        },
+        {
+          "campaign": "18V629000",
+          "score": 0.6116060018539429,
+          "grade": 0
+        },
+        {
+          "campaign": "23V158000",
+          "score": 0.6076605319976807,
+          "grade": 0
+        }
+      ],
+      "shown": [
+        "20V314000",
+        "23V858000"
+      ],
+      "metrics": {
+        "hit3": true,
+        "ndcg5": 1,
+        "found": true,
+        "noise": 0
+      }
+    },
+    {
+      "id": "HONDA|ACCORD|2018 :: wipers and backup camera keep cutting out",
+      "kind": "problem",
+      "split": "test",
+      "via": "words",
+      "expected": {
+        "20V771000": 2,
+        "18V629000": 1
+      },
+      "ranked": [
+        {
+          "campaign": "20V771000",
+          "score": 0.7962197065353394,
+          "grade": 2
+        },
+        {
+          "campaign": "18V629000",
+          "score": 0.7524682879447937,
+          "grade": 1
+        },
+        {
+          "campaign": "26V332000",
+          "score": 0.6331663131713867,
+          "grade": 0
+        },
+        {
+          "campaign": "23V858000",
+          "score": 0.6330694556236267,
+          "grade": 0
+        },
+        {
+          "campaign": "20V314000",
+          "score": 0.6319028735160828,
+          "grade": 0
+        },
+        {
+          "campaign": "23V158000",
+          "score": 0.6097254157066345,
+          "grade": 0
+        }
+      ],
+      "shown": [
+        "20V771000",
+        "18V629000"
+      ],
+      "metrics": {
+        "hit3": true,
+        "ndcg5": 1,
+        "found": true,
+        "noise": 0
+      }
+    },
+    {
+      "id": "HONDA|ACCORD|2018 :: seat belt won't click in",
+      "kind": "problem",
+      "split": "tune",
+      "via": "words",
+      "expected": {
+        "23V158000": 2
+      },
+      "ranked": [
+        {
+          "campaign": "23V158000",
+          "score": 0.7775775194168091,
+          "grade": 2
+        },
+        {
+          "campaign": "26V332000",
+          "score": 0.6848820447921753,
+          "grade": 0
+        },
+        {
+          "campaign": "20V771000",
+          "score": 0.6246315836906433,
+          "grade": 0
+        },
+        {
+          "campaign": "18V629000",
+          "score": 0.6082363724708557,
+          "grade": 0
+        },
+        {
+          "campaign": "20V314000",
+          "score": 0.6002228260040283,
+          "grade": 0
+        },
+        {
+          "campaign": "23V858000",
+          "score": 0.5997620224952698,
+          "grade": 0
+        }
+      ],
+      "shown": [
+        "23V158000",
+        "26V332000"
+      ],
+      "metrics": {
+        "hit3": true,
+        "ndcg5": 1,
+        "found": true,
+        "noise": 1
+      }
+    },
+    {
+      "id": "HONDA|ACCORD|2017 :: keeps dying at red lights",
+      "kind": "problem",
+      "split": "test",
+      "via": "words",
+      "expected": {
+        "19V060000": 2,
+        "23V858000": 2
+      },
+      "ranked": [
+        {
+          "campaign": "23V858000",
+          "score": 0.6525794267654419,
+          "grade": 2
+        },
+        {
+          "campaign": "19V060000",
+          "score": 0.6337245106697083,
+          "grade": 2
+        },
+        {
+          "campaign": "26V332000",
+          "score": 0.6220061182975769,
+          "grade": 0
+        }
+      ],
+      "shown": [],
+      "metrics": {
+        "hit3": true,
+        "ndcg5": 1,
+        "found": false,
+        "noise": 0
+      }
+    },
+    {
+      "id": "TOYOTA|CAMRY|2018 :: car died in traffic",
+      "kind": "problem",
+      "split": "tune",
+      "via": "words",
+      "expected": {
+        "20V012000": 2,
+        "20V682000": 2,
+        "25V028000": 2,
+        "18V200000": 2
+      },
+      "ranked": [
+        {
+          "campaign": "18V200000",
+          "score": 0.6696834564208984,
+          "grade": 2
+        },
+        {
+          "campaign": "20V682000",
+          "score": 0.6632426381111145,
+          "grade": 2
+        },
+        {
+          "campaign": "25V028000",
+          "score": 0.6627652049064636,
+          "grade": 2
+        },
+        {
+          "campaign": "20V012000",
+          "score": 0.6361860632896423,
+          "grade": 2
+        },
+        {
+          "campaign": "19V503000",
+          "score": 0.633662760257721,
+          "grade": 0
+        },
+        {
+          "campaign": "21V890000",
+          "score": 0.6320648193359375,
+          "grade": 0
+        },
+        {
+          "campaign": "18V211000",
+          "score": 0.6245145797729492,
+          "grade": 0
+        },
+        {
+          "campaign": "18V108000",
+          "score": 0.6210595965385437,
+          "grade": 0
+        }
+      ],
+      "shown": [],
+      "metrics": {
+        "hit3": true,
+        "ndcg5": 1,
+        "found": false,
+        "noise": 0
+      }
+    },
+    {
+      "id": "TOYOTA|CAMRY|2018 :: engine cut out on the interstate",
+      "kind": "problem",
+      "split": "tune",
+      "via": "words",
+      "expected": {
+        "20V012000": 2,
+        "20V682000": 2,
+        "25V028000": 2,
+        "18V200000": 2
+      },
+      "ranked": [
+        {
+          "campaign": "18V200000",
+          "score": 0.6995856761932373,
+          "grade": 2
+        },
+        {
+          "campaign": "20V682000",
+          "score": 0.6819589734077454,
+          "grade": 2
+        },
+        {
+          "campaign": "25V028000",
+          "score": 0.6763104200363159,
+          "grade": 2
+        },
+        {
+          "campaign": "18V108000",
+          "score": 0.6513010859489441,
+          "grade": 0
+        },
+        {
+          "campaign": "18V211000",
+          "score": 0.650025486946106,
+          "grade": 0
+        },
+        {
+          "campaign": "21V890000",
+          "score": 0.6419057250022888,
+          "grade": 0
+        },
+        {
+          "campaign": "20V012000",
+          "score": 0.6368414163589478,
+          "grade": 2
+        },
+        {
+          "campaign": "19V503000",
+          "score": 0.6154029965400696,
+          "grade": 0
+        }
+      ],
+      "shown": [
+        "18V200000",
+        "20V682000"
+      ],
+      "metrics": {
+        "hit3": true,
+        "ndcg5": 0.8318724637288825,
+        "found": true,
+        "noise": 0
+      }
+    },
+    {
+      "id": "TOYOTA|CAMRY|2018 :: brake pedal suddenly got really hard to push",
+      "kind": "problem",
+      "split": "test",
+      "via": "words",
+      "expected": {
+        "18V211000": 2,
+        "21V890000": 2
+      },
+      "ranked": [
+        {
+          "campaign": "18V211000",
+          "score": 0.7328397035598755,
+          "grade": 2
+        },
+        {
+          "campaign": "21V890000",
+          "score": 0.716657280921936,
+          "grade": 2
+        },
+        {
+          "campaign": "25V028000",
+          "score": 0.6424840688705444,
+          "grade": 0
+        },
+        {
+          "campaign": "20V682000",
+          "score": 0.6409454941749573,
+          "grade": 0
+        },
+        {
+          "campaign": "18V200000",
+          "score": 0.6343795657157898,
+          "grade": 0
+        },
+        {
+          "campaign": "20V012000",
+          "score": 0.5983495116233826,
+          "grade": 0
+        },
+        {
+          "campaign": "19V503000",
+          "score": 0.586559534072876,
+          "grade": 0
+        },
+        {
+          "campaign": "18V108000",
+          "score": 0.5828167796134949,
+          "grade": 0
+        }
+      ],
+      "shown": [
+        "18V211000",
+        "21V890000"
+      ],
+      "metrics": {
+        "hit3": true,
+        "ndcg5": 1,
+        "found": true,
+        "noise": 0
+      }
+    },
+    {
+      "id": "TOYOTA|RAV4|2019 :: steering is heavy in parking lots",
+      "kind": "problem",
+      "split": "tune",
+      "via": "words",
+      "expected": {
+        "20V373000": 2
+      },
+      "ranked": [
+        {
+          "campaign": "20V373000",
+          "score": 0.7200115919113159,
+          "grade": 2
+        },
+        {
+          "campaign": "19V503000",
+          "score": 0.6652739644050598,
+          "grade": 0
+        },
+        {
+          "campaign": "19V244000",
+          "score": 0.6646674275398254,
+          "grade": 0
+        },
+        {
+          "campaign": "19V576000",
+          "score": 0.6499888300895691,
+          "grade": 0
+        },
+        {
+          "campaign": "20V682000",
+          "score": 0.6355159282684326,
+          "grade": 0
+        },
+        {
+          "campaign": "20V286000",
+          "score": 0.6350373029708862,
+          "grade": 0
+        },
+        {
+          "campaign": "20V064000",
+          "score": 0.6083041429519653,
+          "grade": 0
+        }
+      ],
+      "shown": [
+        "20V373000"
+      ],
+      "metrics": {
+        "hit3": true,
+        "ndcg5": 1,
+        "found": true,
+        "noise": 0
+      }
+    },
+    {
+      "id": "TOYOTA|RAV4|2019 :: temperature gauge climbing and coolant on the ground",
+      "kind": "problem",
+      "split": "test",
+      "via": "words",
+      "expected": {
+        "20V064000": 2
+      },
+      "ranked": [
+        {
+          "campaign": "20V064000",
+          "score": 0.7258352637290955,
+          "grade": 2
+        },
+        {
+          "campaign": "20V373000",
+          "score": 0.6367060542106628,
+          "grade": 0
+        },
+        {
+          "campaign": "20V682000",
+          "score": 0.6298026442527771,
+          "grade": 0
+        },
+        {
+          "campaign": "19V244000",
+          "score": 0.6209716796875,
+          "grade": 0
+        },
+        {
+          "campaign": "19V503000",
+          "score": 0.6179260015487671,
+          "grade": 0
+        },
+        {
+          "campaign": "20V286000",
+          "score": 0.597410261631012,
+          "grade": 0
+        },
+        {
+          "campaign": "19V576000",
+          "score": 0.5963858366012573,
+          "grade": 0
+        }
+      ],
+      "shown": [
+        "20V064000"
+      ],
+      "metrics": {
+        "hit3": true,
+        "ndcg5": 1,
+        "found": true,
+        "noise": 0
+      }
+    },
+    {
+      "id": "HYUNDAI|SONATA|2015 :: blinker flashes the opposite way",
+      "kind": "problem",
+      "split": "tune",
+      "via": "words",
+      "expected": {
+        "21V749000": 2
+      },
+      "ranked": [
+        {
+          "campaign": "21V749000",
+          "score": 0.7595609426498413,
+          "grade": 2
+        },
+        {
+          "campaign": "17V359000",
+          "score": 0.685029149055481,
+          "grade": 0
+        },
+        {
+          "campaign": "15V678000",
+          "score": 0.6658689379692078,
+          "grade": 0
+        },
+        {
+          "campaign": "14V325000",
+          "score": 0.6293962001800537,
+          "grade": 0
+        },
+        {
+          "campaign": "14V368000",
+          "score": 0.6146110892295837,
+          "grade": 0
+        },
+        {
+          "campaign": "16V726000",
+          "score": 0.6050689220428467,
+          "grade": 0
+        },
+        {
+          "campaign": "14V784000",
+          "score": 0.6028150916099548,
+          "grade": 0
+        },
+        {
+          "campaign": "15V414000",
+          "score": 0.5997425317764282,
+          "grade": 0
+        },
+        {
+          "campaign": "16V232000",
+          "score": 0.5947110056877136,
+          "grade": 0
+        }
+      ],
+      "shown": [
+        "21V749000",
+        "17V359000"
+      ],
+      "metrics": {
+        "hit3": true,
+        "ndcg5": 1,
+        "found": true,
+        "noise": 1
+      }
+    },
+    {
+      "id": "HYUNDAI|SONATA|2015 :: sunroof glass flew off",
+      "kind": "problem",
+      "split": "test",
+      "via": "words",
+      "expected": {
+        "16V726000": 2
+      },
+      "ranked": [
+        {
+          "campaign": "16V726000",
+          "score": 0.8080171346664429,
+          "grade": 2
+        },
+        {
+          "campaign": "14V784000",
+          "score": 0.6315693855285645,
+          "grade": 0
+        },
+        {
+          "campaign": "21V749000",
+          "score": 0.6288532018661499,
+          "grade": 0
+        },
+        {
+          "campaign": "15V414000",
+          "score": 0.6256621479988098,
+          "grade": 0
+        },
+        {
+          "campaign": "14V368000",
+          "score": 0.620873212814331,
+          "grade": 0
+        },
+        {
+          "campaign": "16V232000",
+          "score": 0.617239773273468,
+          "grade": 0
+        },
+        {
+          "campaign": "17V359000",
+          "score": 0.5970096588134766,
+          "grade": 0
+        },
+        {
+          "campaign": "14V325000",
+          "score": 0.5930691361427307,
+          "grade": 0
+        },
+        {
+          "campaign": "15V678000",
+          "score": 0.5733122825622559,
+          "grade": 0
+        }
+      ],
+      "shown": [
+        "16V726000"
+      ],
+      "metrics": {
+        "hit3": true,
+        "ndcg5": 1,
+        "found": true,
+        "noise": 0
+      }
+    },
+    {
+      "id": "KIA|OPTIMA|2016 :: smells like gas under the hood",
+      "kind": "problem",
+      "split": "test",
+      "via": "words",
+      "expected": {
+        "18V907000": 2
+      },
+      "ranked": [
+        {
+          "campaign": "18V907000",
+          "score": 0.7129283547401428,
+          "grade": 2
+        },
+        {
+          "campaign": "23V594000",
+          "score": 0.663184404373169,
+          "grade": 0
+        },
+        {
+          "campaign": "17V007000",
+          "score": 0.6334834694862366,
+          "grade": 0
+        },
+        {
+          "campaign": "16V705000",
+          "score": 0.6333198547363281,
+          "grade": 0
+        },
+        {
+          "campaign": "16V231000",
+          "score": 0.6207770109176636,
+          "grade": 0
+        }
+      ],
+      "shown": [
+        "18V907000"
+      ],
+      "metrics": {
+        "hit3": true,
+        "ndcg5": 1,
+        "found": true,
+        "noise": 0
+      }
+    },
+    {
+      "id": "KIA|OPTIMA|2016 :: strong gasoline odor after I park",
+      "kind": "problem",
+      "split": "test",
+      "via": "words",
+      "expected": {
+        "18V907000": 2
+      },
+      "ranked": [
+        {
+          "campaign": "18V907000",
+          "score": 0.7097171545028687,
+          "grade": 2
+        },
+        {
+          "campaign": "23V594000",
+          "score": 0.6480989456176758,
+          "grade": 0
+        },
+        {
+          "campaign": "16V705000",
+          "score": 0.6460236310958862,
+          "grade": 0
+        },
+        {
+          "campaign": "16V231000",
+          "score": 0.6198028326034546,
+          "grade": 0
+        },
+        {
+          "campaign": "17V007000",
+          "score": 0.6159915924072266,
+          "grade": 0
+        }
+      ],
+      "shown": [
+        "18V907000"
+      ],
+      "metrics": {
+        "hit3": true,
+        "ndcg5": 1,
+        "found": true,
+        "noise": 0
+      }
+    },
+    {
+      "id": "KIA|OPTIMA|2016 :: can't open the trunk from the inside",
+      "kind": "problem",
+      "split": "tune",
+      "via": "words",
+      "expected": {
+        "23V594000": 2
+      },
+      "ranked": [
+        {
+          "campaign": "23V594000",
+          "score": 0.8109884858131409,
+          "grade": 2
+        },
+        {
+          "campaign": "16V705000",
+          "score": 0.6453537344932556,
+          "grade": 0
+        },
+        {
+          "campaign": "17V007000",
+          "score": 0.6275809407234192,
+          "grade": 0
+        },
+        {
+          "campaign": "18V907000",
+          "score": 0.6163008809089661,
+          "grade": 0
+        },
+        {
+          "campaign": "16V231000",
+          "score": 0.5956884026527405,
+          "grade": 0
+        }
+      ],
+      "shown": [
+        "23V594000"
+      ],
+      "metrics": {
+        "hit3": true,
+        "ndcg5": 1,
+        "found": true,
+        "noise": 0
+      }
+    },
+    {
+      "id": "NISSAN|ALTIMA|2019 :: brake lights stay lit with my foot off the pedal",
+      "kind": "problem",
+      "split": "test",
+      "via": "words",
+      "expected": {
+        "19V235000": 2
+      },
+      "ranked": [
+        {
+          "campaign": "19V235000",
+          "score": 0.8291142582893372,
+          "grade": 2
+        },
+        {
+          "campaign": "19V654000",
+          "score": 0.6489843726158142,
+          "grade": 0
+        },
+        {
+          "campaign": "18V922000",
+          "score": 0.648341178894043,
+          "grade": 0
+        },
+        {
+          "campaign": "19V316000",
+          "score": 0.6483331918716431,
+          "grade": 0
+        },
+        {
+          "campaign": "23V628000",
+          "score": 0.6447751522064209,
+          "grade": 0
+        },
+        {
+          "campaign": "21V169000",
+          "score": 0.6327147483825684,
+          "grade": 0
+        },
+        {
+          "campaign": "25V437000",
+          "score": 0.5921118259429932,
+          "grade": 0
+        }
+      ],
+      "shown": [
+        "19V235000"
+      ],
+      "metrics": {
+        "hit3": true,
+        "ndcg5": 1,
+        "found": true,
+        "noise": 0
+      }
+    },
+    {
+      "id": "NISSAN|ALTIMA|2019 :: bulge on the side of the tire",
+      "kind": "problem",
+      "split": "tune",
+      "via": "words",
+      "expected": {
+        "21V169000": 2
+      },
+      "ranked": [
+        {
+          "campaign": "21V169000",
+          "score": 0.7576649188995361,
+          "grade": 2
+        },
+        {
+          "campaign": "19V235000",
+          "score": 0.6436371207237244,
+          "grade": 0
+        },
+        {
+          "campaign": "18V922000",
+          "score": 0.6313673853874207,
+          "grade": 0
+        },
+        {
+          "campaign": "23V628000",
+          "score": 0.6310651898384094,
+          "grade": 0
+        },
+        {
+          "campaign": "19V654000",
+          "score": 0.6292845010757446,
+          "grade": 0
+        },
+        {
+          "campaign": "19V316000",
+          "score": 0.6249176263809204,
+          "grade": 0
+        },
+        {
+          "campaign": "25V437000",
+          "score": 0.6240229606628418,
+          "grade": 0
+        }
+      ],
+      "shown": [
+        "21V169000"
+      ],
+      "metrics": {
+        "hit3": true,
+        "ndcg5": 1,
+        "found": true,
+        "noise": 0
+      }
+    },
+    {
+      "id": "SUBARU|OUTBACK|2019 :: stalled and won't start back up",
+      "kind": "problem",
+      "split": "test",
+      "via": "words",
+      "expected": {
+        "20V218000": 2,
+        "21V587000": 2
+      },
+      "ranked": [
+        {
+          "campaign": "20V218000",
+          "score": 0.6857423782348633,
+          "grade": 2
+        },
+        {
+          "campaign": "21V587000",
+          "score": 0.6854998469352722,
+          "grade": 2
+        },
+        {
+          "campaign": "19V493000",
+          "score": 0.616290807723999,
+          "grade": 0
+        }
+      ],
+      "shown": [
+        "20V218000",
+        "21V587000"
+      ],
+      "metrics": {
+        "hit3": true,
+        "ndcg5": 1,
+        "found": true,
+        "noise": 0
+      }
+    },
+    {
+      "id": "CHEVROLET|EQUINOX|2018 :: lost power, engine revs but the car doesn't move",
+      "kind": "problem",
+      "split": "tune",
+      "via": "words",
+      "expected": {
+        "17V516000": 2,
+        "20V668000": 1
+      },
+      "ranked": [
+        {
+          "campaign": "20V668000",
+          "score": 0.6879415512084961,
+          "grade": 1
+        },
+        {
+          "campaign": "17V516000",
+          "score": 0.6656842827796936,
+          "grade": 2
+        },
+        {
+          "campaign": "18V358000",
+          "score": 0.6361879110336304,
+          "grade": 0
+        },
+        {
+          "campaign": "18V576000",
+          "score": 0.6220232248306274,
+          "grade": 0
+        },
+        {
+          "campaign": "18V252000",
+          "score": 0.597807765007019,
+          "grade": 0
+        }
+      ],
+      "shown": [
+        "20V668000"
+      ],
+      "metrics": {
+        "hit3": true,
+        "ndcg5": 0.7967075809905066,
+        "found": true,
+        "noise": 0
+      }
+    },
+    {
+      "id": "VOLKSWAGEN|JETTA|2019 :: rear spring snapped",
+      "kind": "problem",
+      "split": "test",
+      "via": "words",
+      "expected": {
+        "18V904000": 2,
+        "19V188000": 2
+      },
+      "ranked": [
+        {
+          "campaign": "18V904000",
+          "score": 0.7800120115280151,
+          "grade": 2
+        },
+        {
+          "campaign": "19V188000",
+          "score": 0.7800120115280151,
+          "grade": 2
+        },
+        {
+          "campaign": "19V879000",
+          "score": 0.6537973880767822,
+          "grade": 0
+        },
+        {
+          "campaign": "19V110000",
+          "score": 0.6436442136764526,
+          "grade": 0
+        },
+        {
+          "campaign": "22V815000",
+          "score": 0.6160366535186768,
+          "grade": 0
+        },
+        {
+          "campaign": "18V671000",
+          "score": 0.6130959987640381,
+          "grade": 0
+        },
+        {
+          "campaign": "19V679000",
+          "score": 0.6055038571357727,
+          "grade": 0
+        },
+        {
+          "campaign": "23V604000",
+          "score": 0.5982470512390137,
+          "grade": 0
+        },
+        {
+          "campaign": "18V824000",
+          "score": 0.583717942237854,
+          "grade": 0
+        },
+        {
+          "campaign": "23V619000",
+          "score": 0.5828447341918945,
+          "grade": 0
+        },
+        {
+          "campaign": "24V110000",
+          "score": 0.5790734887123108,
+          "grade": 0
+        }
+      ],
+      "shown": [
+        "18V904000",
+        "19V188000"
+      ],
+      "metrics": {
+        "hit3": true,
+        "ndcg5": 1,
+        "found": true,
+        "noise": 0
+      }
+    },
+    {
+      "id": "VOLKSWAGEN|JETTA|2019 :: no low tire warning even though the tire was flat",
+      "kind": "problem",
+      "split": "tune",
+      "via": "words",
+      "expected": {
+        "22V815000": 2
+      },
+      "ranked": [
+        {
+          "campaign": "22V815000",
+          "score": 0.7518310546875,
+          "grade": 2
+        },
+        {
+          "campaign": "23V619000",
+          "score": 0.666515052318573,
+          "grade": 0
+        },
+        {
+          "campaign": "18V824000",
+          "score": 0.664542555809021,
+          "grade": 0
+        },
+        {
+          "campaign": "19V110000",
+          "score": 0.6459060907363892,
+          "grade": 0
+        },
+        {
+          "campaign": "18V904000",
+          "score": 0.6437703371047974,
+          "grade": 0
+        },
+        {
+          "campaign": "19V188000",
+          "score": 0.6437703371047974,
+          "grade": 0
+        },
+        {
+          "campaign": "19V879000",
+          "score": 0.6418653726577759,
+          "grade": 0
+        },
+        {
+          "campaign": "18V671000",
+          "score": 0.6342006325721741,
+          "grade": 0
+        },
+        {
+          "campaign": "19V679000",
+          "score": 0.6312261819839478,
+          "grade": 0
+        },
+        {
+          "campaign": "23V604000",
+          "score": 0.5916547775268555,
+          "grade": 0
+        },
+        {
+          "campaign": "24V110000",
+          "score": 0.5914635062217712,
+          "grade": 0
+        }
+      ],
+      "shown": [
+        "22V815000"
+      ],
+      "metrics": {
+        "hit3": true,
+        "ndcg5": 1,
+        "found": true,
+        "noise": 0
+      }
+    },
+    {
+      "id": "FORD|ESCAPE|2020 :: exhaust smell inside and I get headaches",
+      "kind": "problem",
+      "split": "test",
+      "via": "words",
+      "expected": {
+        "26V782000": 2
+      },
+      "ranked": [
+        {
+          "campaign": "26V782000",
+          "score": 0.7232961654663086,
+          "grade": 2
+        },
+        {
+          "campaign": "25V345000",
+          "score": 0.6658806800842285,
+          "grade": 0
+        },
+        {
+          "campaign": "23V380000",
+          "score": 0.6658806800842285,
+          "grade": 0
+        },
+        {
+          "campaign": "22V484000",
+          "score": 0.6651372313499451,
+          "grade": 0
+        },
+        {
+          "campaign": "25V467000",
+          "score": 0.6362695097923279,
+          "grade": 0
+        },
+        {
+          "campaign": "22V191000",
+          "score": 0.6359539031982422,
+          "grade": 0
+        },
+        {
+          "campaign": "22V859000",
+          "score": 0.6351637840270996,
+          "grade": 0
+        },
+        {
+          "campaign": "25V165000",
+          "score": 0.6351637840270996,
+          "grade": 0
+        },
+        {
+          "campaign": "25V685000",
+          "score": 0.6269593834877014,
+          "grade": 0
+        },
+        {
+          "campaign": "20V415000",
+          "score": 0.6238788962364197,
+          "grade": 0
+        },
+        {
+          "campaign": "24V852000",
+          "score": 0.6142698526382446,
+          "grade": 0
+        },
+        {
+          "campaign": "20V635000",
+          "score": 0.6047542691230774,
+          "grade": 0
+        },
+        {
+          "campaign": "26V117000",
+          "score": 0.6008135676383972,
+          "grade": 0
+        },
+        {
+          "campaign": "24V954000",
+          "score": 0.5991795063018799,
+          "grade": 0
+        },
+        {
+          "campaign": "20V550000",
+          "score": 0.5988380908966064,
+          "grade": 0
+        },
+        {
+          "campaign": "19V633000",
+          "score": 0.5972772240638733,
+          "grade": 0
+        },
+        {
+          "campaign": "20V575000",
+          "score": 0.5953142046928406,
+          "grade": 0
+        },
+        {
+          "campaign": "24V330000",
+          "score": 0.5906076431274414,
+          "grade": 0
+        },
+        {
+          "campaign": "25V829000",
+          "score": 0.5904390811920166,
+          "grade": 0
+        },
+        {
+          "campaign": "22V331000",
+          "score": 0.5896755456924438,
+          "grade": 0
+        },
+        {
+          "campaign": "26V123000",
+          "score": 0.5863415598869324,
+          "grade": 0
+        },
+        {
+          "campaign": "25V693000",
+          "score": 0.5808842182159424,
+          "grade": 0
+        },
+        {
+          "campaign": "25V442000",
+          "score": 0.5781674385070801,
+          "grade": 0
+        },
+        {
+          "campaign": "21V011000",
+          "score": 0.577541172504425,
+          "grade": 0
+        }
+      ],
+      "shown": [
+        "26V782000"
+      ],
+      "metrics": {
+        "hit3": true,
+        "ndcg5": 1,
+        "found": true,
+        "noise": 0
+      }
+    },
+    {
+      "id": "FORD|ESCAPE|2020 :: backup camera screen is blank",
+      "kind": "problem",
+      "split": "tune",
+      "via": "words",
+      "expected": {
+        "20V575000": 2,
+        "25V442000": 2,
+        "26V123000": 2
+      },
+      "ranked": [
+        {
+          "campaign": "25V442000",
+          "score": 0.7921994924545288,
+          "grade": 2
+        },
+        {
+          "campaign": "20V575000",
+          "score": 0.7733232378959656,
+          "grade": 2
+        },
+        {
+          "campaign": "26V123000",
+          "score": 0.7131674885749817,
+          "grade": 2
+        },
+        {
+          "campaign": "24V852000",
+          "score": 0.6317845582962036,
+          "grade": 0
+        },
+        {
+          "campaign": "20V635000",
+          "score": 0.6286541223526001,
+          "grade": 0
+        },
+        {
+          "campaign": "24V954000",
+          "score": 0.6164578199386597,
+          "grade": 0
+        },
+        {
+          "campaign": "20V550000",
+          "score": 0.6145159006118774,
+          "grade": 0
+        },
+        {
+          "campaign": "22V484000",
+          "score": 0.6136114001274109,
+          "grade": 0
+        },
+        {
+          "campaign": "24V330000",
+          "score": 0.6112815141677856,
+          "grade": 0
+        },
+        {
+          "campaign": "26V117000",
+          "score": 0.609052300453186,
+          "grade": 0
+        },
+        {
+          "campaign": "25V685000",
+          "score": 0.6011210083961487,
+          "grade": 0
+        },
+        {
+          "campaign": "25V693000",
+          "score": 0.5992234349250793,
+          "grade": 0
+        },
+        {
+          "campaign": "20V415000",
+          "score": 0.5979470610618591,
+          "grade": 0
+        },
+        {
+          "campaign": "25V829000",
+          "score": 0.5971004962921143,
+          "grade": 0
+        },
+        {
+          "campaign": "22V331000",
+          "score": 0.5958977341651917,
+          "grade": 0
+        },
+        {
+          "campaign": "19V633000",
+          "score": 0.5919384360313416,
+          "grade": 0
+        },
+        {
+          "campaign": "26V782000",
+          "score": 0.5859034061431885,
+          "grade": 0
+        },
+        {
+          "campaign": "21V011000",
+          "score": 0.583541989326477,
+          "grade": 0
+        },
+        {
+          "campaign": "22V191000",
+          "score": 0.5641561150550842,
+          "grade": 0
+        },
+        {
+          "campaign": "25V345000",
+          "score": 0.5585734248161316,
+          "grade": 0
+        },
+        {
+          "campaign": "23V380000",
+          "score": 0.5585734248161316,
+          "grade": 0
+        },
+        {
+          "campaign": "22V859000",
+          "score": 0.5516163110733032,
+          "grade": 0
+        },
+        {
+          "campaign": "25V165000",
+          "score": 0.5516163110733032,
+          "grade": 0
+        },
+        {
+          "campaign": "25V467000",
+          "score": 0.5512710809707642,
+          "grade": 0
+        }
+      ],
+      "shown": [
+        "25V442000",
+        "20V575000",
+        "26V123000"
+      ],
+      "metrics": {
+        "hit3": true,
+        "ndcg5": 1,
+        "found": true,
+        "noise": 0
+      }
+    },
+    {
+      "id": "FORD|ESCAPE|2020 :: rear camera shows nothing when I back up",
+      "kind": "problem",
+      "split": "tune",
+      "via": "words",
+      "expected": {
+        "20V575000": 2,
+        "25V442000": 2,
+        "26V123000": 2
+      },
+      "ranked": [
+        {
+          "campaign": "20V575000",
+          "score": 0.8084052801132202,
+          "grade": 2
+        },
+        {
+          "campaign": "25V442000",
+          "score": 0.8040825128555298,
+          "grade": 2
+        },
+        {
+          "campaign": "26V123000",
+          "score": 0.7689294219017029,
+          "grade": 2
+        },
+        {
+          "campaign": "19V633000",
+          "score": 0.6464795470237732,
+          "grade": 0
+        },
+        {
+          "campaign": "20V635000",
+          "score": 0.6443246603012085,
+          "grade": 0
+        },
+        {
+          "campaign": "26V117000",
+          "score": 0.6349266171455383,
+          "grade": 0
+        },
+        {
+          "campaign": "24V852000",
+          "score": 0.6334762573242188,
+          "grade": 0
+        },
+        {
+          "campaign": "25V693000",
+          "score": 0.630597710609436,
+          "grade": 0
+        },
+        {
+          "campaign": "22V484000",
+          "score": 0.6305550336837769,
+          "grade": 0
+        },
+        {
+          "campaign": "21V011000",
+          "score": 0.6304751634597778,
+          "grade": 0
+        },
+        {
+          "campaign": "25V829000",
+          "score": 0.6208906769752502,
+          "grade": 0
+        },
+        {
+          "campaign": "22V331000",
+          "score": 0.6134026646614075,
+          "grade": 0
+        },
+        {
+          "campaign": "24V954000",
+          "score": 0.6126241683959961,
+          "grade": 0
+        },
+        {
+          "campaign": "24V330000",
+          "score": 0.611857533454895,
+          "grade": 0
+        },
+        {
+          "campaign": "20V415000",
+          "score": 0.6011466383934021,
+          "grade": 0
+        },
+        {
+          "campaign": "20V550000",
+          "score": 0.5988561511039734,
+          "grade": 0
+        },
+        {
+          "campaign": "26V782000",
+          "score": 0.5912370681762695,
+          "grade": 0
+        },
+        {
+          "campaign": "25V685000",
+          "score": 0.5879848003387451,
+          "grade": 0
+        },
+        {
+          "campaign": "25V345000",
+          "score": 0.5721837282180786,
+          "grade": 0
+        },
+        {
+          "campaign": "23V380000",
+          "score": 0.5721837282180786,
+          "grade": 0
+        },
+        {
+          "campaign": "22V191000",
+          "score": 0.5706670880317688,
+          "grade": 0
+        },
+        {
+          "campaign": "22V859000",
+          "score": 0.5669498443603516,
+          "grade": 0
+        },
+        {
+          "campaign": "25V165000",
+          "score": 0.5669498443603516,
+          "grade": 0
+        },
+        {
+          "campaign": "25V467000",
+          "score": 0.566935658454895,
+          "grade": 0
+        }
+      ],
+      "shown": [
+        "20V575000",
+        "25V442000",
+        "26V123000"
+      ],
+      "metrics": {
+        "hit3": true,
+        "ndcg5": 1,
+        "found": true,
+        "noise": 0
+      }
+    },
+    {
+      "id": "FORD|ESCAPE|2020 :: hybrid just quit going on the highway",
+      "kind": "problem",
+      "split": "test",
+      "via": "words",
+      "expected": {
+        "22V331000": 2,
+        "24V954000": 2,
+        "24V330000": 1,
+        "21V011000": 1
+      },
+      "ranked": [
+        {
+          "campaign": "24V330000",
+          "score": 0.7053730487823486,
+          "grade": 1
+        },
+        {
+          "campaign": "22V331000",
+          "score": 0.6644468307495117,
+          "grade": 2
+        },
+        {
+          "campaign": "20V575000",
+          "score": 0.6538377404212952,
+          "grade": 0
+        },
+        {
+          "campaign": "25V693000",
+          "score": 0.6511085033416748,
+          "grade": 0
+        },
+        {
+          "campaign": "26V123000",
+          "score": 0.650364339351654,
+          "grade": 0
+        },
+        {
+          "campaign": "22V484000",
+          "score": 0.6480133533477783,
+          "grade": 0
+        },
+        {
+          "campaign": "25V442000",
+          "score": 0.6455014944076538,
+          "grade": 0
+        },
+        {
+          "campaign": "24V954000",
+          "score": 0.6444734334945679,
+          "grade": 2
+        },
+        {
+          "campaign": "26V117000",
+          "score": 0.6434757709503174,
+          "grade": 0
+        },
+        {
+          "campaign": "25V829000",
+          "score": 0.6406248807907104,
+          "grade": 0
+        },
+        {
+          "campaign": "26V782000",
+          "score": 0.6378201842308044,
+          "grade": 0
+        },
+        {
+          "campaign": "24V852000",
+          "score": 0.6364216208457947,
+          "grade": 0
+        },
+        {
+          "campaign": "20V635000",
+          "score": 0.6351631283760071,
+          "grade": 0
+        },
+        {
+          "campaign": "21V011000",
+          "score": 0.6341620087623596,
+          "grade": 1
+        },
+        {
+          "campaign": "20V550000",
+          "score": 0.6302638649940491,
+          "grade": 0
+        },
+        {
+          "campaign": "19V633000",
+          "score": 0.620055079460144,
+          "grade": 0
+        },
+        {
+          "campaign": "25V467000",
+          "score": 0.6067312955856323,
+          "grade": 0
+        },
+        {
+          "campaign": "22V859000",
+          "score": 0.6060448884963989,
+          "grade": 0
+        },
+        {
+          "campaign": "25V165000",
+          "score": 0.6060448884963989,
+          "grade": 0
+        },
+        {
+          "campaign": "25V685000",
+          "score": 0.6056365966796875,
+          "grade": 0
+        },
+        {
+          "campaign": "20V415000",
+          "score": 0.6017574071884155,
+          "grade": 0
+        },
+        {
+          "campaign": "25V345000",
+          "score": 0.5949499607086182,
+          "grade": 0
+        },
+        {
+          "campaign": "23V380000",
+          "score": 0.5949499607086182,
+          "grade": 0
+        },
+        {
+          "campaign": "22V191000",
+          "score": 0.588329017162323,
+          "grade": 0
+        }
+      ],
+      "shown": [
+        "24V330000"
+      ],
+      "metrics": {
+        "hit3": true,
+        "ndcg5": 0.49674701470413135,
+        "found": true,
+        "noise": 0
+      }
+    },
+    {
+      "id": "TESLA|MODEL 3|2020 :: slams on the brakes for nothing",
+      "kind": "problem",
+      "split": "tune",
+      "via": "words",
+      "expected": {
+        "21V846000": 2
+      },
+      "ranked": [
+        {
+          "campaign": "21V387000",
+          "score": 0.698803186416626,
+          "grade": 0
+        },
+        {
+          "campaign": "21V846000",
+          "score": 0.679040789604187,
+          "grade": 2
+        },
+        {
+          "campaign": "22V037000",
+          "score": 0.6633033752441406,
+          "grade": 0
+        },
+        {
+          "campaign": "24V051000",
+          "score": 0.6538589596748352,
+          "grade": 0
+        },
+        {
+          "campaign": "23V085000",
+          "score": 0.6529172658920288,
+          "grade": 0
+        },
+        {
+          "campaign": "21V835000",
+          "score": 0.6489381790161133,
+          "grade": 0
+        },
+        {
+          "campaign": "24V153000",
+          "score": 0.648911714553833,
+          "grade": 0
+        },
+        {
+          "campaign": "22V063000",
+          "score": 0.6451917886734009,
+          "grade": 0
+        },
+        {
+          "campaign": "22V235000",
+          "score": 0.6451917886734009,
+          "grade": 0
+        },
+        {
+          "campaign": "22V169000",
+          "score": 0.6342266798019409,
+          "grade": 0
+        },
+        {
+          "campaign": "21V00D000",
+          "score": 0.6299898624420166,
+          "grade": 0
+        },
+        {
+          "campaign": "23V838000",
+          "score": 0.6288875341415405,
+          "grade": 0
+        },
+        {
+          "campaign": "22V702000",
+          "score": 0.6283422708511353,
+          "grade": 0
+        },
+        {
+          "campaign": "24V935000",
+          "score": 0.62367844581604,
+          "grade": 0
+        },
+        {
+          "campaign": "22V045000",
+          "score": 0.6178889870643616,
+          "grade": 0
+        },
+        {
+          "campaign": "21V389000",
+          "score": 0.6173785924911499,
+          "grade": 0
+        },
+        {
+          "campaign": "22V263000",
+          "score": 0.6076264381408691,
+          "grade": 0
+        },
+        {
+          "campaign": "26V507000",
+          "score": 0.6066674590110779,
+          "grade": 0
+        },
+        {
+          "campaign": "24V376000",
+          "score": 0.6030371189117432,
+          "grade": 0
+        },
+        {
+          "campaign": "21V834000",
+          "score": 0.600645899772644,
+          "grade": 0
+        },
+        {
+          "campaign": "22V798000",
+          "score": 0.596560537815094,
+          "grade": 0
+        }
+      ],
+      "shown": [
+        "21V387000",
+        "21V846000"
+      ],
+      "metrics": {
+        "hit3": true,
+        "ndcg5": 0.6309297535714574,
+        "found": true,
+        "noise": 1
+      }
+    },
+    {
+      "id": "TESLA|MODEL 3|2020 :: window closed on my fingers",
+      "kind": "problem",
+      "split": "test",
+      "via": "words",
+      "expected": {
+        "22V702000": 2
+      },
+      "ranked": [
+        {
+          "campaign": "22V702000",
+          "score": 0.6589136719703674,
+          "grade": 2
+        },
+        {
+          "campaign": "21V00D000",
+          "score": 0.6183410286903381,
+          "grade": 0
+        },
+        {
+          "campaign": "21V846000",
+          "score": 0.6086706519126892,
+          "grade": 0
+        },
+        {
+          "campaign": "21V387000",
+          "score": 0.6085261106491089,
+          "grade": 0
+        },
+        {
+          "campaign": "24V153000",
+          "score": 0.6063306331634521,
+          "grade": 0
+        },
+        {
+          "campaign": "21V834000",
+          "score": 0.6028950214385986,
+          "grade": 0
+        },
+        {
+          "campaign": "23V085000",
+          "score": 0.5999199748039246,
+          "grade": 0
+        },
+        {
+          "campaign": "24V051000",
+          "score": 0.5959404110908508,
+          "grade": 0
+        },
+        {
+          "campaign": "22V037000",
+          "score": 0.595257043838501,
+          "grade": 0
+        },
+        {
+          "campaign": "23V838000",
+          "score": 0.5908243656158447,
+          "grade": 0
+        },
+        {
+          "campaign": "22V169000",
+          "score": 0.5885248184204102,
+          "grade": 0
+        },
+        {
+          "campaign": "22V063000",
+          "score": 0.5864287614822388,
+          "grade": 0
+        },
+        {
+          "campaign": "22V235000",
+          "score": 0.5864287614822388,
+          "grade": 0
+        },
+        {
+          "campaign": "21V835000",
+          "score": 0.5836502909660339,
+          "grade": 0
+        },
+        {
+          "campaign": "22V045000",
+          "score": 0.5813323259353638,
+          "grade": 0
+        },
+        {
+          "campaign": "26V507000",
+          "score": 0.5805370211601257,
+          "grade": 0
+        },
+        {
+          "campaign": "21V389000",
+          "score": 0.5785073637962341,
+          "grade": 0
+        },
+        {
+          "campaign": "24V935000",
+          "score": 0.5781846046447754,
+          "grade": 0
+        },
+        {
+          "campaign": "24V376000",
+          "score": 0.5718914270401001,
+          "grade": 0
+        },
+        {
+          "campaign": "22V798000",
+          "score": 0.5676908493041992,
+          "grade": 0
+        },
+        {
+          "campaign": "22V263000",
+          "score": 0.5645087361335754,
+          "grade": 0
+        }
+      ],
+      "shown": [],
+      "metrics": {
+        "hit3": true,
+        "ndcg5": 1,
+        "found": false,
+        "noise": 0
+      }
+    },
+    {
+      "id": "TOYOTA|COROLLA|2021 :: passenger airbag off light is on with an adult in the seat",
+      "kind": "problem",
+      "split": "tune",
+      "via": "words",
+      "expected": {
+        "23V865000": 2
+      },
+      "ranked": [
+        {
+          "campaign": "23V865000",
+          "score": 0.7896922826766968,
+          "grade": 2
+        }
+      ],
+      "shown": [
+        "23V865000"
+      ],
+      "metrics": {
+        "hit3": true,
+        "ndcg5": 1,
+        "found": true,
+        "noise": 0
+      }
+    },
+    {
+      "id": "MAZDA|CX-5|2017 :: brakes feel soft",
+      "kind": "none",
+      "split": "test",
+      "via": "words",
+      "expected": {},
+      "ranked": [
+        {
+          "campaign": "17V744000",
+          "score": 0.6263234615325928,
+          "grade": 0
+        }
+      ],
+      "shown": [],
+      "metrics": {
+        "quiet": true
+      }
+    },
+    {
+      "id": "SUBARU|OUTBACK|2019 :: backup camera screen is blank",
+      "kind": "none",
+      "split": "tune",
+      "via": "words",
+      "expected": {},
+      "ranked": [
+        {
+          "campaign": "19V493000",
+          "score": 0.5560840368270874,
+          "grade": 0
+        },
+        {
+          "campaign": "21V587000",
+          "score": 0.54974365234375,
+          "grade": 0
+        },
+        {
+          "campaign": "20V218000",
+          "score": 0.5494402647018433,
+          "grade": 0
+        }
+      ],
+      "shown": [],
+      "metrics": {
+        "quiet": true
+      }
+    },
+    {
+      "id": "KIA|OPTIMA|2016 :: brake lights stay lit with my foot off the pedal",
+      "kind": "none",
+      "split": "test",
+      "via": "words",
+      "expected": {},
+      "ranked": [
+        {
+          "campaign": "16V705000",
+          "score": 0.660599410533905,
+          "grade": 0
+        },
+        {
+          "campaign": "23V594000",
+          "score": 0.6507564783096313,
+          "grade": 0
+        },
+        {
+          "campaign": "18V907000",
+          "score": 0.6225951910018921,
+          "grade": 0
+        },
+        {
+          "campaign": "16V231000",
+          "score": 0.6117978096008301,
+          "grade": 0
+        },
+        {
+          "campaign": "17V007000",
+          "score": 0.6043561100959778,
+          "grade": 0
+        }
+      ],
+      "shown": [],
+      "metrics": {
+        "quiet": true
+      }
+    },
+    {
+      "id": "TOYOTA|COROLLA|2021 :: car died in traffic",
+      "kind": "none",
+      "split": "tune",
+      "via": "words",
+      "expected": {},
+      "ranked": [
+        {
+          "campaign": "23V865000",
+          "score": 0.672500491142273,
+          "grade": 0
+        }
+      ],
+      "shown": [],
+      "metrics": {
+        "quiet": true
+      }
+    },
+    {
+      "id": "HONDA|ACCORD|2017 :: backup camera screen is blank",
+      "kind": "none",
+      "split": "tune",
+      "via": "words",
+      "expected": {},
+      "ranked": [
+        {
+          "campaign": "26V332000",
+          "score": 0.5997086763381958,
+          "grade": 0
+        },
+        {
+          "campaign": "23V858000",
+          "score": 0.5529798865318298,
+          "grade": 0
+        },
+        {
+          "campaign": "19V060000",
+          "score": 0.5484970808029175,
+          "grade": 0
+        }
+      ],
+      "shown": [],
+      "metrics": {
+        "quiet": true
+      }
+    },
+    {
+      "id": "TOYOTA|CAMRY|2018 :: what oil should I use",
+      "kind": "none",
+      "split": "test",
+      "via": "words",
+      "expected": {},
+      "ranked": [
+        {
+          "campaign": "18V200000",
+          "score": 0.6045330166816711,
+          "grade": 0
+        },
+        {
+          "campaign": "20V012000",
+          "score": 0.6013821363449097,
+          "grade": 0
+        },
+        {
+          "campaign": "18V211000",
+          "score": 0.5992000699043274,
+          "grade": 0
+        },
+        {
+          "campaign": "18V108000",
+          "score": 0.5980461835861206,
+          "grade": 0
+        },
+        {
+          "campaign": "19V503000",
+          "score": 0.5949066877365112,
+          "grade": 0
+        },
+        {
+          "campaign": "20V682000",
+          "score": 0.5875774621963501,
+          "grade": 0
+        },
+        {
+          "campaign": "25V028000",
+          "score": 0.579046368598938,
+          "grade": 0
+        },
+        {
+          "campaign": "21V890000",
+          "score": 0.5617489218711853,
+          "grade": 0
+        }
+      ],
+      "shown": [],
+      "metrics": {
+        "quiet": true
+      }
+    }
+  ],
+  "summary": {
+    "test": {
+      "problem": 13,
+      "hit3": 13,
+      "ndcg5": 0.9612882319003179,
+      "found": 11,
+      "noise": 0,
+      "none": 5,
+      "quiet": 5,
+      "part": 10,
+      "exact": 10
+    },
+    "tune": {
+      "problem": 14,
+      "hit3": 14,
+      "ndcg5": 0.9471078427350604,
+      "found": 13,
+      "noise": 0.21428571428571427,
+      "none": 3,
+      "quiet": 3,
+      "part": 0,
+      "exact": 0
+    }
+  }
+}

@@ -20,15 +20,19 @@
     "test:integration": "vitest run tests/integration",
     "check": "pnpm lint && pnpm typecheck && pnpm test",
     "ingest:download": "node scripts/download.ts",
-    "ingest": "node --env-file-if-exists=.env scripts/ingest.ts"
+    "ingest": "node --env-file-if-exists=.env scripts/ingest.ts",
+    "eval": "node --env-file-if-exists=.env scripts/eval.ts",
+    "mcp:token": "node scripts/mcp-token.ts"
   },
   "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
     "@nuxt/ui": "^4.12.2",
     "mongodb": "^7.9.0",
     "nuxt": "^4.6.4",
     "openai": "^7.59.0",
     "tailwindcss": "^4.3.5",
-    "vue": "^3.5.45"
+    "vue": "^3.5.45",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@nuxt/eslint": "^1.17.0",

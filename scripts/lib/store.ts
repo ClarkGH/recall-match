@@ -1,67 +1,15 @@
 // Mongo side of the ingest (docs/specs/ingest.md#collections). Kept apart from
 // the CLI so tests/integration can run it against Atlas Local.
 import { randomUUID } from "node:crypto";
-import type { AnyBulkWriteOperation, Collection, Db } from "mongodb";
-import { EMBEDDING_DIMENSIONS, MATCHES_COLLECTION, MATCHES_VECTOR_INDEX } from "../../shared/utils/embedding.ts";
+import type { AnyBulkWriteOperation, Collection } from "mongodb";
+import { EMBEDDING_DIMENSIONS, MATCHES_VECTOR_INDEX } from "../../shared/utils/embedding.ts";
+import { META_ID, type CampaignDoc, type Collections, type MatchDoc, type RunCounts } from "../../shared/utils/recall-db.ts";
 import { embeddingText, textHash } from "./embedding-text.ts";
 import type { CampaignFields, MatchGroup } from "./group.ts";
 
-export const CAMPAIGNS_COLLECTION = "recall_campaigns";
-export const META_COLLECTION = "ingest_meta";
-const META_ID = "recalls";
+export { recallCollections as collections, readIngestMeta as readMeta, type Collections } from "../../shared/utils/recall-db.ts";
+
 const BATCH_SIZE = 1000;
-
-export type CampaignDoc = {
-    _id: string;
-    manufacturer: string;
-    summary: string;
-    consequence: string;
-    remedy: string;
-    notes: string;
-    receivedDate: Date | null;
-    doNotDrive: boolean | null;
-    parkOutside: boolean | null;
-    runId: string;
-};
-
-export type MatchDoc = {
-    _id: string;
-    campaign: string;
-    component: string;
-    vehicleKeys: string[];
-    partKeys: string[];
-    partNumbersRaw: string[];
-    textHash: string;
-    runId: string;
-    embedding?: number[];
-    embeddingModel?: string;
-};
-
-export type RunCounts = Record<string, number>;
-
-export type MetaDoc = {
-    _id: string;
-    runId: string;
-    dataAsOf: Date;
-    status: "running" | "complete";
-    startedAt: Date;
-    finishedAt?: Date;
-    counts?: RunCounts;
-};
-
-export type Collections = {
-    campaigns: Collection<CampaignDoc>;
-    matches: Collection<MatchDoc>;
-    meta: Collection<MetaDoc>;
-};
-
-export function collections(db: Db): Collections {
-    return {
-        campaigns: db.collection<CampaignDoc>(CAMPAIGNS_COLLECTION),
-        matches: db.collection<MatchDoc>(MATCHES_COLLECTION),
-        meta: db.collection<MetaDoc>(META_COLLECTION),
-    };
-}
 
 export class IncompleteRunError extends Error {
     readonly missing: number;
@@ -179,10 +127,6 @@ export async function finishRun(cols: Collections, runId: string, counts: RunCou
         { $set: { status: "complete", finishedAt: new Date(), counts: { ...counts, removedMatches, removedCampaigns } } },
     );
     return { removedMatches, removedCampaigns };
-}
-
-export function readMeta({ meta }: Collections) {
-    return meta.findOne({ _id: META_ID });
 }
 
 // --- Indexes ----------------------------------------------------------------

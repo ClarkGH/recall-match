@@ -23,12 +23,24 @@ export default defineNuxtConfig({
     runtimeConfig: {
         mongodbUri: "",
         openaiKey: "",
+        // A4 (docs/specs/mcp.md): NUXT_WORDS_BUDGET_PER_DAY.
+        wordsBudgetPerDay: 300,
+        // A2: "name:sha256hex,…", from `pnpm mcp:token`. Empty means no token works.
+        mcpTokens: "",
         public: {},
+    },
+
+    // D7: the viewer is built from committed run files, not the database.
+    routeRules: {
+        "/evals": { prerender: true },
+        "/api/evals": { prerender: true },
     },
     compatibilityDate: "2026-12-08",
 
     nitro: {
         compressPublicAssets: true,
+        // Relative to server/. Bundles eval/ into the build, read with useStorage("assets:evals").
+        serverAssets: [{ baseName: "evals", dir: "../eval" }],
     },
 
     // ESLint also formats (no Prettier): `pnpm lint:fix` applies this style.

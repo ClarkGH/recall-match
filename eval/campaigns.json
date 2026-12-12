@@ -1,0 +1,697 @@
+{
+  "dataAsOf": "2026-12-10T08:04:06.000Z",
+  "campaigns": {
+    "14V325000": {
+      "manufacturer": "Hyundai Motor Company",
+      "components": [
+        "ELECTRICAL SYSTEM:WIRING",
+        "STEERING"
+      ]
+    },
+    "14V368000": {
+      "manufacturer": "Hyundai Motor Company",
+      "components": [
+        "SERVICE BRAKES, HYDRAULIC:FOUNDATION COMPONENTS:DISC:CALIPER"
+      ]
+    },
+    "14V784000": {
+      "manufacturer": "Hyundai Motor America",
+      "components": [
+        "POWER TRAIN:AXLE ASSEMBLY:AXLE SHAFT"
+      ]
+    },
+    "15V414000": {
+      "manufacturer": "Hyundai Motor America",
+      "components": [
+        "SEAT BELTS:FRONT:BUCKLE ASSEMBLY"
+      ]
+    },
+    "15V678000": {
+      "manufacturer": "Hyundai Motor America",
+      "components": [
+        "ELECTRICAL SYSTEM: INSTRUMENT CLUSTER/PANEL"
+      ]
+    },
+    "16V231000": {
+      "manufacturer": "Kia Motors America",
+      "components": [
+        "AIR BAGS:FRONTAL"
+      ]
+    },
+    "16V232000": {
+      "manufacturer": "Hyundai Motor America",
+      "components": [
+        "AIR BAGS:FRONTAL"
+      ]
+    },
+    "16V705000": {
+      "manufacturer": "Kia Motors America",
+      "components": [
+        "POWER TRAIN:AXLE ASSEMBLY:AXLE SHAFT"
+      ]
+    },
+    "16V726000": {
+      "manufacturer": "Hyundai Motor America",
+      "components": [
+        "VISIBILITY:SUN/MOON ROOF ASSEMBLY"
+      ]
+    },
+    "17V007000": {
+      "manufacturer": "Kia Motors America",
+      "components": [
+        "AIR BAGS:FRONTAL:DRIVER SIDE:INFLATOR MODULE"
+      ]
+    },
+    "17V359000": {
+      "manufacturer": "Hyundai Motor America",
+      "components": [
+        "PARKING BRAKE:INDICATOR LIGHT"
+      ]
+    },
+    "17V516000": {
+      "manufacturer": "General Motors LLC",
+      "components": [
+        "POWER TRAIN:DRIVELINE:DRIVESHAFT"
+      ]
+    },
+    "17V744000": {
+      "manufacturer": "Mazda North American Operations",
+      "components": [
+        "ELECTRICAL SYSTEM:WIRING",
+        "TRAILER HITCHES"
+      ]
+    },
+    "18V108000": {
+      "manufacturer": "Toyota Motor Engineering & Manufacturing",
+      "components": [
+        "FUEL SYSTEM, GASOLINE:DELIVERY:HOSES, LINES/PIPING, AND FITTINGS"
+      ]
+    },
+    "18V200000": {
+      "manufacturer": "Toyota Motor Engineering & Manufacturing",
+      "components": [
+        "ENGINE AND ENGINE COOLING:ENGINE"
+      ]
+    },
+    "18V211000": {
+      "manufacturer": "Toyota Motor Engineering & Manufacturing",
+      "components": [
+        "SERVICE BRAKES, HYDRAULIC:POWER ASSIST:VACUUM"
+      ]
+    },
+    "18V252000": {
+      "manufacturer": "General Motors LLC",
+      "components": [
+        "STRUCTURE:EMERGENCY:ESCAPE/EGRESS/EXIT",
+        "VISIBILITY"
+      ]
+    },
+    "18V358000": {
+      "manufacturer": "General Motors LLC",
+      "components": [
+        "FUEL SYSTEM, GASOLINE:DELIVERY:FUEL PUMP"
+      ]
+    },
+    "18V576000": {
+      "manufacturer": "General Motors LLC",
+      "components": [
+        "SERVICE BRAKES, HYDRAULIC:FOUNDATION COMPONENTS:DISC:CALIPER"
+      ]
+    },
+    "18V629000": {
+      "manufacturer": "Honda (American Honda Motor Co.)",
+      "components": [
+        "BACK OVER PREVENTION: SENSING SYSTEM: CAMERA",
+        "VISIBILITY:REARVIEW MIRRORS/DEVICES"
+      ]
+    },
+    "18V671000": {
+      "manufacturer": "Volkswagen Group of America, Inc.",
+      "components": [
+        "EXTERIOR LIGHTING:HEADLIGHTS"
+      ]
+    },
+    "18V824000": {
+      "manufacturer": "Volkswagen Group of America, Inc.",
+      "components": [
+        "ELECTRICAL SYSTEM: INSTRUMENT CLUSTER/PANEL"
+      ]
+    },
+    "18V904000": {
+      "manufacturer": "Volkswagen Group of America, Inc.",
+      "components": [
+        "SUSPENSION:REAR:SPRINGS:COIL SPRINGS"
+      ]
+    },
+    "18V907000": {
+      "manufacturer": "Kia Motors America",
+      "components": [
+        "ENGINE",
+        "FUEL SYSTEM, GASOLINE:DELIVERY:HOSES, LINES/PIPING, AND FITTINGS"
+      ]
+    },
+    "18V922000": {
+      "manufacturer": "Nissan North America, Inc.",
+      "components": [
+        "FUEL SYSTEM, GASOLINE:DELIVERY:FUEL PUMP",
+        "FUEL SYSTEM, GASOLINE:DELIVERY:HOSES, LINES/PIPING, AND FITTINGS"
+      ]
+    },
+    "19V060000": {
+      "manufacturer": "Honda (American Honda Motor Co.)",
+      "components": [
+        "FUEL SYSTEM, OTHER:DELIVERY:FUEL PUMP"
+      ]
+    },
+    "19V110000": {
+      "manufacturer": "Volkswagen Group of America, Inc.",
+      "components": [
+        "AIR BAGS:FRONTAL"
+      ]
+    },
+    "19V188000": {
+      "manufacturer": "Volkswagen Group of America, Inc.",
+      "components": [
+        "SUSPENSION:REAR:SPRINGS:COIL SPRINGS"
+      ]
+    },
+    "19V235000": {
+      "manufacturer": "Nissan North America, Inc.",
+      "components": [
+        "EXTERIOR LIGHTING:BRAKE LIGHTS:SWITCH"
+      ]
+    },
+    "19V244000": {
+      "manufacturer": "Gulf States Toyota, Inc.",
+      "components": [
+        "EQUIPMENT:OTHER:LABELS"
+      ]
+    },
+    "19V316000": {
+      "manufacturer": "Nissan North America, Inc.",
+      "components": [
+        "FUEL SYSTEM, GASOLINE:DELIVERY:FUEL PUMP"
+      ]
+    },
+    "19V493000": {
+      "manufacturer": "Subaru of America, Inc.",
+      "components": [
+        "STRUCTURE"
+      ]
+    },
+    "19V503000": {
+      "manufacturer": "Southeast Toyota Distributors, LLC",
+      "components": [
+        "EQUIPMENT:OTHER:LABELS"
+      ]
+    },
+    "19V576000": {
+      "manufacturer": "Toyota Motor Engineering & Manufacturing",
+      "components": [
+        "BACK OVER PREVENTION: SENSING SYSTEM: CAMERA"
+      ]
+    },
+    "19V633000": {
+      "manufacturer": "Ford Motor Company",
+      "components": [
+        "SEATS:FRONT ASSEMBLY:RECLINER",
+        "SEATS:MID/REAR ASSEMBLY"
+      ]
+    },
+    "19V654000": {
+      "manufacturer": "Nissan North America, Inc.",
+      "components": [
+        "BACK OVER PREVENTION: SENSING SYSTEM: CAMERA"
+      ]
+    },
+    "19V679000": {
+      "manufacturer": "Volkswagen Group of America, Inc.",
+      "components": [
+        "UNKNOWN OR OTHER"
+      ]
+    },
+    "19V879000": {
+      "manufacturer": "Volkswagen Group of America, Inc.",
+      "components": [
+        "WHEELS"
+      ]
+    },
+    "20V012000": {
+      "manufacturer": "Toyota Motor Engineering & Manufacturing",
+      "components": [
+        "FUEL SYSTEM, GASOLINE:DELIVERY:FUEL PUMP"
+      ]
+    },
+    "20V064000": {
+      "manufacturer": "Toyota Motor Engineering & Manufacturing",
+      "components": [
+        "ENGINE AND ENGINE COOLING"
+      ]
+    },
+    "20V218000": {
+      "manufacturer": "Subaru of America, Inc.",
+      "components": [
+        "FUEL SYSTEM, GASOLINE:DELIVERY:FUEL PUMP"
+      ]
+    },
+    "20V286000": {
+      "manufacturer": "Toyota Motor Engineering & Manufacturing",
+      "components": [
+        "SUSPENSION:FRONT:CONTROL ARM:LOWER ARM"
+      ]
+    },
+    "20V314000": {
+      "manufacturer": "Honda (American Honda Motor Co.)",
+      "components": [
+        "FUEL SYSTEM, GASOLINE:DELIVERY:FUEL PUMP"
+      ]
+    },
+    "20V373000": {
+      "manufacturer": "Toyota Motor Engineering & Manufacturing",
+      "components": [
+        "STEERING:ELECTRIC POWER ASSIST SYSTEM"
+      ]
+    },
+    "20V415000": {
+      "manufacturer": "Ford Motor Company",
+      "components": [
+        "AIR BAGS:SIDE/WINDOW"
+      ]
+    },
+    "20V550000": {
+      "manufacturer": "Ford Motor Company",
+      "components": [
+        "POWER TRAIN:AUTOMATIC TRANSMISSION"
+      ]
+    },
+    "20V575000": {
+      "manufacturer": "Ford Motor Company",
+      "components": [
+        "BACK OVER PREVENTION: SENSING SYSTEM: CAMERA"
+      ]
+    },
+    "20V635000": {
+      "manufacturer": "Ford Motor Company",
+      "components": [
+        "ELECTRICAL SYSTEM:BODY CONTROL MODULE/BCM",
+        "TIRES:PRESSURE MONITORING AND REGULATING SYSTEMS"
+      ]
+    },
+    "20V668000": {
+      "manufacturer": "General Motors LLC",
+      "components": [
+        "POWER TRAIN:AUTOMATIC TRANSMISSION"
+      ]
+    },
+    "20V682000": {
+      "manufacturer": "Toyota Motor Engineering & Manufacturing",
+      "components": [
+        "FUEL SYSTEM, GASOLINE:DELIVERY:FUEL PUMP"
+      ]
+    },
+    "20V771000": {
+      "manufacturer": "Honda (American Honda Motor Co.)",
+      "components": [
+        "BACK OVER PREVENTION: SENSING SYSTEM: CAMERA",
+        "ELECTRICAL SYSTEM:BODY CONTROL MODULE:SOFTWARE",
+        "EXTERIOR LIGHTING",
+        "VISIBILITY/WIPER",
+        "VISIBILITY:DEFROSTER/DEFOGGER/HVAC SYSTEM",
+        "VISIBILITY:POWER WINDOW DEVICES AND CONTROLS"
+      ]
+    },
+    "21V00D000": {
+      "manufacturer": "Tesla, Inc.",
+      "components": [
+        "BACK OVER PREVENTION: SENSING SYSTEM: CAMERA",
+        "ELECTRICAL SYSTEM:WIRING: REAR COMPARTMENT/TRUNK",
+        "VISIBILITY:REARVIEW MIRRORS/DEVICES:INTERIOR"
+      ]
+    },
+    "21V011000": {
+      "manufacturer": "Ford Motor Company",
+      "components": [
+        "POWER TRAIN:DRIVELINE:DRIVESHAFT"
+      ]
+    },
+    "21V169000": {
+      "manufacturer": "Nissan North America, Inc.",
+      "components": [
+        "TIRES",
+        "TIRES:SIDEWALL"
+      ]
+    },
+    "21V387000": {
+      "manufacturer": "Tesla, Inc.",
+      "components": [
+        "SERVICE BRAKES, HYDRAULIC:CRITICAL FASTENERS",
+        "SERVICE BRAKES, HYDRAULIC:FOUNDATION COMPONENTS:DISC:CALIPER"
+      ]
+    },
+    "21V389000": {
+      "manufacturer": "Tesla, Inc.",
+      "components": [
+        "SEAT BELTS",
+        "SEAT BELTS:CRITICAL FASTENERS"
+      ]
+    },
+    "21V587000": {
+      "manufacturer": "Subaru of America, Inc.",
+      "components": [
+        "FUEL SYSTEM, GASOLINE:DELIVERY:FUEL PUMP"
+      ]
+    },
+    "21V749000": {
+      "manufacturer": "Hyundai Motor America",
+      "components": [
+        "ELECTRICAL SYSTEM:SOFTWARE",
+        "EXTERIOR LIGHTING:TURN SIGNAL"
+      ]
+    },
+    "21V796000": {
+      "manufacturer": "Hyundai Motor America",
+      "components": [
+        "SEAT BELTS:FRONT",
+        "SEAT BELTS:PRETENSIONER"
+      ]
+    },
+    "21V834000": {
+      "manufacturer": "Tesla, Inc.",
+      "components": [
+        "AIR BAGS:SIDE/WINDOW:CURTAIN"
+      ]
+    },
+    "21V835000": {
+      "manufacturer": "Tesla, Inc.",
+      "components": [
+        "SUSPENSION:CRITICAL FASTENERS",
+        "SUSPENSION:FRONT"
+      ]
+    },
+    "21V846000": {
+      "manufacturer": "Tesla, Inc.",
+      "components": [
+        "FORWARD COLLISION AVOIDANCE: AUTOMATIC EMERGENCY BRAKING",
+        "FORWARD COLLISION AVOIDANCE: SENSING SYSTEM: CAMERA",
+        "FORWARD COLLISION AVOIDANCE: WARNINGS",
+        "FORWARD COLLISION AVOIDANCE:SOFTWARE"
+      ]
+    },
+    "21V890000": {
+      "manufacturer": "Toyota Motor Engineering & Manufacturing",
+      "components": [
+        "SERVICE BRAKES, HYDRAULIC:POWER ASSIST:VACUUM"
+      ]
+    },
+    "22V037000": {
+      "manufacturer": "Tesla, Inc.",
+      "components": [
+        "STEERING:AUTOMATED/ADAPTIVE STEERING"
+      ]
+    },
+    "22V045000": {
+      "manufacturer": "Tesla, Inc.",
+      "components": [
+        "ELECTRICAL SYSTEM:SOFTWARE",
+        "SEAT BELTS:FRONT"
+      ]
+    },
+    "22V063000": {
+      "manufacturer": "Tesla, Inc.",
+      "components": [
+        "ELECTRICAL SYSTEM:SOFTWARE",
+        "FORWARD COLLISION AVOIDANCE: WARNINGS:EXTERNAL/PEDESTRIAN ALERT"
+      ]
+    },
+    "22V169000": {
+      "manufacturer": "Tesla, Inc.",
+      "components": [
+        "BACK OVER PREVENTION:DISPLAY FUNCTION"
+      ]
+    },
+    "22V191000": {
+      "manufacturer": "Ford Motor Company",
+      "components": [
+        "ENGINE AND ENGINE COOLING:ENGINE:OIL/LUBRICATION"
+      ]
+    },
+    "22V218000": {
+      "manufacturer": "Hyundai Motor America",
+      "components": [
+        "SEAT BELTS:FRONT",
+        "SEAT BELTS:PRETENSIONER"
+      ]
+    },
+    "22V235000": {
+      "manufacturer": "Tesla, Inc.",
+      "components": [
+        "ELECTRICAL SYSTEM:SOFTWARE",
+        "FORWARD COLLISION AVOIDANCE: WARNINGS:EXTERNAL/PEDESTRIAN ALERT"
+      ]
+    },
+    "22V263000": {
+      "manufacturer": "Tesla, Inc.",
+      "components": [
+        "ELECTRICAL SYSTEM: INSTRUMENT CLUSTER/PANEL"
+      ]
+    },
+    "22V331000": {
+      "manufacturer": "Ford Motor Company",
+      "components": [
+        "ELECTRICAL SYSTEM:PROPULSION SYSTEM:TRACTION BATTERY"
+      ]
+    },
+    "22V354000": {
+      "manufacturer": "Hyundai Motor America",
+      "components": [
+        "SEAT BELTS:FRONT",
+        "SEAT BELTS:PRETENSIONER"
+      ]
+    },
+    "22V484000": {
+      "manufacturer": "Ford Motor Company",
+      "components": [
+        "ENGINE AND ENGINE COOLING",
+        "STRUCTURE:BODY:BUMPERS:ACTIVE SHUTTERS/GRILL",
+        "STRUCTURE:FRAME AND MEMBERS:UNDERBODY SHIELDS"
+      ]
+    },
+    "22V702000": {
+      "manufacturer": "Tesla, Inc.",
+      "components": [
+        "VISIBILITY:POWER WINDOW DEVICES AND CONTROLS"
+      ]
+    },
+    "22V798000": {
+      "manufacturer": "Tesla, Inc.",
+      "components": [
+        "SEAT BELTS:REAR/OTHER:ANCHORAGE"
+      ]
+    },
+    "22V815000": {
+      "manufacturer": "Volkswagen Group of America, Inc.",
+      "components": [
+        "TIRES:PRESSURE MONITORING AND REGULATING SYSTEMS"
+      ]
+    },
+    "22V859000": {
+      "manufacturer": "Ford Motor Company",
+      "components": [
+        "FUEL SYSTEM, GASOLINE:FUEL INJECTION SYSTEM"
+      ]
+    },
+    "23V085000": {
+      "manufacturer": "Tesla, Inc.",
+      "components": [
+        "STEERING:AUTOMATED/ADAPTIVE STEERING"
+      ]
+    },
+    "23V158000": {
+      "manufacturer": "Honda (American Honda Motor Co.)",
+      "components": [
+        "SEAT BELTS:FRONT:BUCKLE ASSEMBLY"
+      ]
+    },
+    "23V380000": {
+      "manufacturer": "Ford Motor Company",
+      "components": [
+        "ENGINE"
+      ]
+    },
+    "23V594000": {
+      "manufacturer": "Kia America, Inc.",
+      "components": [
+        "LATCHES/LOCKS/LINKAGES:TRUNK LID:LATCH"
+      ]
+    },
+    "23V604000": {
+      "manufacturer": "Volkswagen Group of America, Inc.",
+      "components": [
+        "ELECTRICAL SYSTEM:IGNITION:SWITCH"
+      ]
+    },
+    "23V619000": {
+      "manufacturer": "Volkswagen Group of America, Inc.",
+      "components": [
+        "ELECTRICAL SYSTEM: INSTRUMENT CLUSTER/PANEL"
+      ]
+    },
+    "23V628000": {
+      "manufacturer": "Nissan North America, Inc.",
+      "components": [
+        "BACK OVER PREVENTION: SENSING SYSTEM: CAMERA"
+      ]
+    },
+    "23V838000": {
+      "manufacturer": "Tesla, Inc.",
+      "components": [
+        "ELECTRICAL SYSTEM:ADAS:DRIVER MONITORING:SOFTWARE"
+      ]
+    },
+    "23V858000": {
+      "manufacturer": "Honda (American Honda Motor Co.)",
+      "components": [
+        "FUEL SYSTEM, GASOLINE:DELIVERY:FUEL PUMP"
+      ]
+    },
+    "23V865000": {
+      "manufacturer": "Toyota Motor Engineering & Manufacturing",
+      "components": [
+        "AIR BAGS:SENSOR:OCCUPANT CLASSIFICATION"
+      ]
+    },
+    "24V051000": {
+      "manufacturer": "Tesla, Inc.",
+      "components": [
+        "ELECTRICAL SYSTEM: INSTRUMENT CLUSTER/PANEL"
+      ]
+    },
+    "24V110000": {
+      "manufacturer": "Volkswagen Group of America, Inc.",
+      "components": [
+        "FUEL SYSTEM, GASOLINE"
+      ]
+    },
+    "24V153000": {
+      "manufacturer": "Tesla, Inc.",
+      "components": [
+        "ELECTRICAL SYSTEM:SOFTWARE",
+        "FORWARD COLLISION AVOIDANCE: WARNINGS:EXTERNAL/PEDESTRIAN ALERT"
+      ]
+    },
+    "24V330000": {
+      "manufacturer": "Ford Motor Company",
+      "components": [
+        "POWER TRAIN:AUTOMATIC TRANSMISSION:CONTROL MODULE (TCM/PCM/TECM)"
+      ]
+    },
+    "24V376000": {
+      "manufacturer": "Tesla, Inc.",
+      "components": [
+        "SEAT BELTS:FRONT:WARNING LIGHT/DEVICES"
+      ]
+    },
+    "24V852000": {
+      "manufacturer": "Ford Motor Company",
+      "components": [
+        "EQUIPMENT:OTHER:LABELS"
+      ]
+    },
+    "24V935000": {
+      "manufacturer": "Tesla, Inc.",
+      "components": [
+        "TIRES:PRESSURE MONITORING AND REGULATING SYSTEMS"
+      ]
+    },
+    "24V954000": {
+      "manufacturer": "Ford Motor Company",
+      "components": [
+        "ELECTRICAL SYSTEM:PROPULSION SYSTEM:TRACTION BATTERY:MANAGEMENT SYSTEM/ENERGY CONTROL MODULE (BMS/BECM)"
+      ]
+    },
+    "25V028000": {
+      "manufacturer": "Toyota Motor Engineering & Manufacturing",
+      "components": [
+        "FUEL SYSTEM, GASOLINE:DELIVERY:FUEL PUMP"
+      ]
+    },
+    "25V165000": {
+      "manufacturer": "Ford Motor Company",
+      "components": [
+        "FUEL SYSTEM, GASOLINE:FUEL INJECTION SYSTEM"
+      ]
+    },
+    "25V345000": {
+      "manufacturer": "Ford Motor Company",
+      "components": [
+        "ENGINE"
+      ]
+    },
+    "25V437000": {
+      "manufacturer": "Nissan North America, Inc.",
+      "components": [
+        "ENGINE AND ENGINE COOLING:ENGINE:HARD PARTS INTERNAL/MECHANICAL"
+      ]
+    },
+    "25V442000": {
+      "manufacturer": "Ford Motor Company",
+      "components": [
+        "BACK OVER PREVENTION:SOFTWARE"
+      ]
+    },
+    "25V467000": {
+      "manufacturer": "Ford Motor Company",
+      "components": [
+        "FUEL SYSTEM, GASOLINE:FUEL INJECTION SYSTEM"
+      ]
+    },
+    "25V685000": {
+      "manufacturer": "Ford Motor Company",
+      "components": [
+        "EQUIPMENT:ELECTRICAL:ENGINE BLOCK HEATER"
+      ]
+    },
+    "25V693000": {
+      "manufacturer": "Ford Motor Company",
+      "components": [
+        "SERVICE BRAKES, HYDRAULIC:FOUNDATION COMPONENTS:DISC:PADS"
+      ]
+    },
+    "25V829000": {
+      "manufacturer": "Ford Motor Company",
+      "components": [
+        "STRUCTURE:BODY:HATCHBACK/LIFTGATE:HINGE AND ATTACHMENTS"
+      ]
+    },
+    "26V117000": {
+      "manufacturer": "Ford Motor Company",
+      "components": [
+        "VISIBILITY:WINDSHIELD WIPER/WASHER:MOTOR"
+      ]
+    },
+    "26V123000": {
+      "manufacturer": "Ford Motor Company",
+      "components": [
+        "BACK OVER PREVENTION:SOFTWARE"
+      ]
+    },
+    "26V332000": {
+      "manufacturer": "Honda (American Honda Motor Co.)",
+      "components": [
+        "AIR BAGS:SENSOR:OCCUPANT CLASSIFICATION:FRONT PASSENGER"
+      ]
+    },
+    "26V507000": {
+      "manufacturer": "Tesla, Inc.",
+      "components": [
+        "EXTERIOR LIGHTING:HEADLIGHTS"
+      ]
+    },
+    "26V782000": {
+      "manufacturer": "Ford Motor Company",
+      "components": [
+        "ENGINE AND ENGINE COOLING:EXHAUST SYSTEM:EMISSION CONTROL:CATALYTIC CONVERTER"
+      ]
+    }
+  }
+}

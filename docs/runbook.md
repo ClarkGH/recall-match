@@ -33,6 +33,36 @@ pnpm ingest            → Mongo + indexes                (embeddings; ~100 requ
 
 **A golden label fails after a new file:** NHTSA added or changed a recall for that vehicle. Look the campaign up, then fix the entry in `eval/golden.json` and its `dataAsOf`.
 
+## Measure search quality
+
+**When:** after a new load, a golden-set change, or before changing the cut-offs. Rules and metrics: [specs/eval.md](specs/eval.md).
+
+1. `pnpm eval check` (free). Every golden label must still cover its vehicle.
+2. `pnpm eval run --label <name>` (one embedding request). Saves `eval/runs/<date>-<name>.json`.
+3. To try other cut-offs: `pnpm eval tune <run>` (free), then `pnpm eval run` with the printed `--possible` and `--strong`.
+4. `pnpm eval compare <old> <new>`. Change `shared/utils/match-strength.ts` only if it says to adopt.
+5. `pnpm eval campaigns` (free) so the `/evals` page has names for any new campaign ids. Commit the run and `eval/campaigns.json`.
+
+Saved runs are never overwritten; pick a new label.
+
+## MCP tokens
+
+**When:** giving someone access to the `/mcp` endpoint, or taking it away. Rules: [specs/mcp.md](specs/mcp.md).
+
+1. `pnpm mcp:token <name>`. It prints the token once, and a `name:hash` line.
+2. Add the line to `NUXT_MCP_TOKENS` (comma-separated), restart the server, and give them the token.
+3. To revoke: delete the line and restart. The server never stores the token itself, so a lost token can't be recovered, only replaced.
+
+Connect Claude Code to a local server:
+
+```sh
+claude mcp add --transport http recall-match http://localhost:3000/mcp --header "Authorization: Bearer <token>"
+```
+
+## If plain-words search says it's paused
+
+**When:** the page or a tool says today's budget is used up. Part-number searches still work, and it resets at midnight UTC. To change the cap, set `NUXT_WORDS_BUDGET_PER_DAY` and restart. Today's count is the `words:<date>` doc in the `usage` collection.
+
 ## If a load stops on OpenAI's limit
 
 **When:** ingest prints `OpenAI stopped the run (429 …)`.
