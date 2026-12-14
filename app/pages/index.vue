@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { MatchResponse, RecallResult } from "#shared/types/match";
+import type { MatchResponse } from "#shared/types/match";
 import { MATCH_LABEL } from "#shared/utils/match-strength";
 import { stripOpening } from "#shared/utils/recall-summary";
 
@@ -82,31 +82,28 @@ function formatDate(iso: string) {
 }
 
 const dataDate = computed(() => response.value && formatDate(response.value.dataAsOf));
-
-function strengthColor(result: RecallResult) {
-    return result.strength === "possible" ? "neutral" : "primary";
-}
 </script>
 
 <template>
-    <main class="mx-auto max-w-2xl p-6 sm:p-8">
-        <h1 class="text-2xl font-semibold">
+    <main class="mx-auto max-w-2xl px-5 py-10 sm:py-14">
+        <h1 class="text-3xl font-semibold tracking-tight text-highlighted">
             Recall match
         </h1>
-        <p class="mt-2 text-muted">
+        <p class="mt-3 text-toned">
             Pick your car, then type a part number or describe what's wrong. You'll see the NHTSA safety recalls that match.
         </p>
 
         <form
-            class="mt-6 space-y-4"
+            class="mt-8 space-y-5"
             @submit.prevent="search"
         >
-            <div class="grid gap-3 sm:grid-cols-3">
+            <div class="grid gap-4 sm:grid-cols-3">
                 <UFormField label="Make">
                     <USelectMenu
                         v-model="make"
                         :items="makes"
                         placeholder="Make"
+                        size="lg"
                         virtualize
                         class="w-full"
                     />
@@ -117,6 +114,7 @@ function strengthColor(result: RecallResult) {
                         :items="models"
                         :disabled="!make"
                         placeholder="Model"
+                        size="lg"
                         class="w-full"
                     />
                 </UFormField>
@@ -127,6 +125,7 @@ function strengthColor(result: RecallResult) {
                         :disabled="!model"
                         :search-input="false"
                         placeholder="Year"
+                        size="lg"
                         class="w-full"
                     />
                 </UFormField>
@@ -147,17 +146,20 @@ function strengthColor(result: RecallResult) {
             </p>
 
             <UFormField label="Part number or what's wrong">
-                <div class="flex gap-2">
+                <div class="flex flex-col gap-3 sm:flex-row">
                     <UInput
                         v-model="query"
                         :maxlength="200"
                         placeholder="17045-T5R-A00, or “engine stalls on the highway”"
+                        size="lg"
                         class="flex-1"
                     />
                     <UButton
                         type="submit"
+                        size="lg"
                         :loading="matching"
                         :disabled="!canSearch"
+                        class="justify-center"
                     >
                         Find recalls
                     </UButton>
@@ -165,7 +167,7 @@ function strengthColor(result: RecallResult) {
             </UFormField>
         </form>
 
-        <p class="mt-4 text-sm">
+        <p class="mt-5 text-sm">
             <ULink
                 to="/evals"
                 class="underline"
@@ -174,19 +176,19 @@ function strengthColor(result: RecallResult) {
 
         <p
             v-if="matchError"
-            class="mt-6 text-error"
+            class="mt-8 text-error"
         >
             {{ matchError }}
         </p>
 
         <section
             v-if="response"
-            class="mt-8 space-y-4"
+            class="mt-10"
             aria-live="polite"
         >
             <p
                 v-if="response.via === 'none'"
-                class="rounded-md border border-default p-4"
+                class="border-2 border-inverted p-4 text-highlighted"
             >
                 No recall in our copy of NHTSA's data matched this. That doesn't mean your vehicle has no recall:
                 this search can miss, and the data is from {{ dataDate }}.
@@ -197,55 +199,79 @@ function strengthColor(result: RecallResult) {
                 >nhtsa.gov/recalls</ULink>.
             </p>
 
-            <article
-                v-for="result in response.results"
-                :key="result.campaign"
-                class="space-y-3 rounded-md border border-default p-4"
+            <div
+                v-if="response.results.length"
+                class="divide-y divide-default border-y border-default"
             >
-                <UAlert
-                    v-if="result.doNotDrive"
-                    color="error"
-                    title="NHTSA: do not drive this vehicle until it's repaired."
-                />
-                <UAlert
-                    v-if="result.parkOutside"
-                    color="warning"
-                    title="NHTSA: park it outside, away from buildings, until it's repaired."
-                />
-
-                <header class="flex flex-wrap items-baseline justify-between gap-2">
-                    <h2 class="font-semibold">
-                        Recall {{ result.campaign }}
-                    </h2>
-                    <UBadge
-                        :color="strengthColor(result)"
-                        variant="subtle"
-                    >
-                        {{ MATCH_LABEL[result.strength] }}
-                    </UBadge>
-                </header>
-                <p class="text-sm text-muted">
-                    {{ result.components.join(" · ") }}
-                    <template v-if="result.receivedDate">
-                        · {{ formatDate(result.receivedDate) }}
-                    </template>
-                </p>
-                <p>{{ stripOpening(result.summary) }}</p>
-                <p v-if="result.consequence">
-                    <span class="font-medium">Risk:</span> {{ result.consequence }}
-                </p>
-                <p v-if="result.remedy">
-                    <span class="font-medium">Fix:</span> {{ result.remedy }}
-                </p>
-                <p
-                    v-if="result.partNumbersRaw?.length"
-                    class="text-sm text-muted"
+                <article
+                    v-for="result in response.results"
+                    :key="result.campaign"
+                    class="space-y-4 py-7"
                 >
-                    Part numbers in this recall: {{ result.partNumbersRaw.join("; ") }}
-                </p>
-            </article>
+                    <p
+                        v-if="result.doNotDrive"
+                        class="bg-(--ui-color-error-700) px-3 py-2 font-semibold text-white"
+                    >
+                        NHTSA: do not drive this vehicle until it's repaired.
+                    </p>
+                    <p
+                        v-if="result.parkOutside"
+                        class="bg-(--ui-color-warning-400) px-3 py-2 font-semibold text-black"
+                    >
+                        NHTSA: park it outside, away from buildings, until it's repaired.
+                    </p>
 
-            <p class="text-sm text-muted">
+                    <header>
+                        <h2 class="text-xl font-semibold tabular-nums text-highlighted">
+                            Recall {{ result.campaign }}
+                        </h2>
+                        <p
+                            class="mt-1 text-sm"
+                            :class="result.strength === 'possible' ? 'text-muted' : 'font-medium text-highlighted'"
+                        >
+                            {{ MATCH_LABEL[result.strength] }}
+                        </p>
+                        <p class="mt-1 text-sm text-muted">
+                            {{ result.components.join("; ") }}
+                            <template v-if="result.receivedDate">
+                                · {{ formatDate(result.receivedDate) }}
+                            </template>
+                        </p>
+                    </header>
+
+                    <dl class="grid gap-x-6 gap-y-1 sm:grid-cols-[5rem_1fr] sm:gap-y-4">
+                        <dt class="font-semibold text-highlighted">
+                            Problem
+                        </dt>
+                        <dd class="max-sm:mb-3">
+                            {{ stripOpening(result.summary) }}
+                        </dd>
+                        <template v-if="result.consequence">
+                            <dt class="font-semibold text-highlighted">
+                                Risk
+                            </dt>
+                            <dd class="max-sm:mb-3">
+                                {{ result.consequence }}
+                            </dd>
+                        </template>
+                        <template v-if="result.remedy">
+                            <dt class="font-semibold text-highlighted">
+                                Fix
+                            </dt>
+                            <dd>{{ result.remedy }}</dd>
+                        </template>
+                    </dl>
+
+                    <p
+                        v-if="result.partNumbersRaw?.length"
+                        class="break-words text-sm text-muted"
+                    >
+                        Part numbers in this recall: {{ result.partNumbersRaw.join("; ") }}
+                    </p>
+                </article>
+            </div>
+
+            <p class="mt-6 text-sm text-muted">
                 Data as of {{ dataDate }}. Confirm with your VIN at
                 <ULink
                     :to="NHTSA_RECALLS"

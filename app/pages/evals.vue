@@ -43,13 +43,21 @@ const comparison = computed(() => (runA.value && runB.value ? compareRuns(runA.v
 const testSize = computed(() => (latest.value ? latest.value.summary.test.problem + latest.value.summary.test.none : 0));
 
 const columns: TableColumn<ViewRow>[] = [
-    { id: "expand" },
+    // On phones each row stacks (tableUi), and the toggle moves below the row's text.
+    { id: "expand", meta: { class: { td: "max-sm:order-last" } } },
     { accessorKey: "query", header: "Search" },
     { accessorKey: "expected", header: "Should find" },
     { id: "a", header: "A" },
     { id: "b", header: "B" },
 ];
 const expanded = ref<Record<string, boolean>>({});
+const tableUi = {
+    base: "max-sm:block",
+    thead: "max-sm:hidden",
+    tbody: "max-sm:block",
+    tr: "max-sm:flex max-sm:flex-col max-sm:border-b max-sm:border-default max-sm:py-3",
+    td: "max-sm:border-0 max-sm:px-0 max-sm:py-1",
+};
 
 const formatDate = (iso: string) => new Date(iso).toLocaleDateString("en-US", { dateStyle: "medium", timeZone: "UTC" });
 const cutoffText = (r: { cutoffs: { possible: number; strong: number | null } }) =>
@@ -68,15 +76,15 @@ function viaText(q: QueryRecord) {
 </script>
 
 <template>
-    <main class="mx-auto max-w-5xl p-6 sm:p-8">
+    <main class="mx-auto max-w-5xl px-5 py-10 sm:py-14">
         <ULink
             to="/"
             class="text-sm underline"
         >← Back to search</ULink>
-        <h1 class="mt-4 text-2xl font-semibold">
+        <h1 class="mt-4 text-3xl font-semibold tracking-tight text-highlighted">
             How well does this work?
         </h1>
-        <p class="mt-2 text-muted">
+        <p class="mt-3 max-w-2xl text-toned">
             Each test run makes the same set of searches and checks every result against the recalls a person expects.
             Pick two runs to compare. A search passes when it shows a recall it should, shows nothing when there's no
             recall to find, or finds exactly the recall that lists a part number.
@@ -221,6 +229,7 @@ function viaText(q: QueryRecord) {
                     :data="rows"
                     :columns="columns"
                     :get-row-id="(row: ViewRow) => row.id"
+                    :ui="tableUi"
                     class="mt-3"
                 >
                     <template #expand-cell="{ row }">
@@ -231,7 +240,9 @@ function viaText(q: QueryRecord) {
                             size="xs"
                             :aria-label="row.getIsExpanded() ? 'Hide results' : 'Show results'"
                             @click="row.toggleExpanded()"
-                        />
+                        >
+                            <span class="sm:hidden">{{ row.getIsExpanded() ? "Hide results" : "Show results" }}</span>
+                        </UButton>
                     </template>
                     <template #query-cell="{ row }">
                         <div class="whitespace-normal">
@@ -266,6 +277,7 @@ function viaText(q: QueryRecord) {
                         :key="side"
                         #[`${side}-cell`]="{ row }"
                     >
+                        <span class="mr-2 text-sm text-muted sm:hidden">Run {{ side.toUpperCase() }}</span>
                         <UBadge
                             v-if="row.original[side]"
                             :color="passed(row.original[side]!) ? 'success' : 'error'"

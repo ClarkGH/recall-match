@@ -1,2 +1,18 @@
 @import "tailwindcss";
 @import "@nuxt/ui";
+
+/* @nuxt/fonts (bundled with Nuxt UI) downloads and self-hosts the family named here. */
+@theme {
+    --font-sans: "Source Sans 3", ui-sans-serif, system-ui, sans-serif;
+    --text-base: 1.0625rem;
+    --text-base--line-height: 1.6;
+}
+
+/* Nuxt UI's light defaults are 500 shades, which fail AA contrast for text on white. */
+:root:not(.dark) {
+    --ui-primary: var(--ui-color-primary-700);
+    --ui-success: var(--ui-color-success-700);
+    --ui-warning: var(--ui-color-warning-700);
+    --ui-error: var(--ui-color-error-700);
+    --ui-text: var(--ui-color-neutral-800);
+}

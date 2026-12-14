@@ -76,4 +76,4 @@ Settled 2026-12-12: all as recommended.
 
 No new packages. Uses @nuxt/ui's table (`v-model:expanded`, `#expanded` slot) and Nitro's `serverAssets`: `eval/` is bundled as `assets:evals`, its `dir` resolved from `server/`.
 
-**Known rough edge:** on a phone the search table scrolls sideways and B starts off-screen. Left as is: layout polish is first on the spike's cut line.
+**On phones:** each row of the search table stacks (search, expected recalls, Run A, Run B, then the results toggle), so nothing scrolls sideways. Fixed 2026-12-13.
