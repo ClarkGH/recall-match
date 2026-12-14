@@ -2,7 +2,7 @@
 
 AI assistants such as Claude can call the matcher as a tool over MCP (Model Context Protocol). The assistant passes a car and a part number or problem, and gets back the same recalls the search page shows, with the same "no match isn't proof" warning. Calls need a token Clark hands out, and plain-words searches share a daily budget, because each one spends an OpenAI request.
 
-**Status:** 5a built 2026-12-12; decisions M1–M7 as recommended. 5b ready to deploy (container tested locally); waiting on Clark's accounts.
+**Status:** 5a built 2026-12-12; decisions M1–M7 as recommended. 5b cut 2026-12-13 (not hosted, on purpose): container tested locally, plan and what's left in [hosting-plan.md](../hosting-plan.md).
 **Depends on:** slice 2 (match core). ADR-002 (hosting and access).
 
 ## Scope

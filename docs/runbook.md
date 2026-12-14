@@ -89,7 +89,7 @@ Until then the data stays marked as loading (`running`).
 
 ## Deploy
 
-**When:** first deploy, or after a new load. The app runs on Google Cloud Run (one container, scales to zero) against a MongoDB Atlas Free cluster. Why these: [specs/mcp.md](specs/mcp.md#deploy-5b-cuttable).
+**When:** first deploy, or after a new load. Not run yet: the app isn't hosted ([hosting-plan.md](hosting-plan.md)). The app runs on Google Cloud Run (one container, scales to zero) against a MongoDB Atlas Free cluster. Why these: [specs/mcp.md](specs/mcp.md#deploy-5b-cuttable).
 
 The data is copied from local Mongo, so a deploy makes no OpenAI requests. It's about 250 MB of the Free cluster's 0.5 GB.
 

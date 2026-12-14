@@ -2,7 +2,7 @@
 
 Tell it your car and a part number, or describe a problem in plain words, and it finds the NHTSA safety recalls that match. It uses NHTSA's public recall data. A missed match never means your car has no recall: always check your VIN at [nhtsa.gov/recalls](https://www.nhtsa.gov/recalls).
 
-**Status:** in progress. The search page, the eval viewer (`/evals`) and an MCP endpoint for AI assistants (`/mcp`) work locally. Not deployed yet.
+**Status:** in progress. The search page, the eval viewer (`/evals`) and an MCP endpoint for AI assistants (`/mcp`) work locally. Not hosted, on purpose: see [the hosting plan](docs/hosting-plan.md) for how it would be and what's left.
 
 ## Stack
 
@@ -36,3 +36,4 @@ Then open http://localhost:3000. MCP access needs a token: see [the runbook](doc
 - [docs/specs/eval.md](docs/specs/eval.md): measuring match quality
 - [docs/specs/viewer.md](docs/specs/viewer.md): the `/evals` page
 - [docs/specs/mcp.md](docs/specs/mcp.md): the MCP endpoint, its access rules and the deploy plan
+- [docs/hosting-plan.md](docs/hosting-plan.md): how it would be hosted, and what's left
