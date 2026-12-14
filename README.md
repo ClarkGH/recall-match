@@ -35,5 +35,5 @@ Then open http://localhost:3000. MCP access needs a token: see [the runbook](doc
 - [docs/specs/match.md](docs/specs/match.md): the matcher and the search page
 - [docs/specs/eval.md](docs/specs/eval.md): measuring match quality
 - [docs/specs/viewer.md](docs/specs/viewer.md): the `/evals` page
-- [docs/specs/mcp.md](docs/specs/mcp.md): the MCP endpoint, its access rules and the deploy plan
+- [docs/specs/mcp.md](docs/specs/mcp.md): the MCP endpoint and its access rules
 - [docs/hosting-plan.md](docs/hosting-plan.md): how it would be hosted, and what's left
