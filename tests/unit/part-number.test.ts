@@ -18,8 +18,19 @@ describe("storedPartKeys", () => {
         expect(storedPartKeys("12345-AB AND 67890-CD")).toEqual(["12345AB", "67890CD"]);
     });
 
+    it("P2 splits on & with spaces around it", () => {
+        expect(storedPartKeys("1112159 & 1112222")).toEqual(["1112159", "1112222"]);
+        expect(storedPartKeys("ML3Z-13A613-A, W712852-S300 & W723258-S900")).toEqual([
+            "ML3Z13A613A", "W712852S300", "W723258S900",
+        ]);
+    });
+
     it("P2 does not split inside a word containing and", () => {
         expect(storedPartKeys("BRAND12345")).toEqual(["BRAND12345"]);
+    });
+
+    it("P2 does not split on & inside a brand name", () => {
+        expect(storedPartKeys("K&N 81-0300")).toEqual(["KN810300", "810300"]);
     });
 
     it("P3 keeps what follows the last colon", () => {
@@ -86,6 +97,10 @@ describe("queryPartKeys", () => {
     it("matches the stored key however the user types it", () => {
         expect(queryPartKeys("88810-aa500")).toEqual(storedPartKeys("88810AA500"));
         expect(queryPartKeys("28442 6CA0A")).toEqual(["284426CA0A"]);
+    });
+
+    it("finds each number when the user types two joined by &", () => {
+        expect(queryPartKeys("1112159 & 1112222")).toEqual(["1112159", "1112222"]);
     });
 
     it("does not add per-piece keys", () => {

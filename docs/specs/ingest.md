@@ -88,7 +88,7 @@ Rules, in order, each with a real example as a unit-test fixture:
 | # | Rule | Example in → key |
 |---|---|---|
 | P1 | Drop text in parentheses | `88810AA500 (Elantra)` → `88810AA500` |
-| P2 | Split on `,` `;` `/` and the word "and" | `81230-1W010 and 81230-1W030` → two numbers |
+| P2 | Split on `,` `;` `/`, the word "and", and `&` with spaces around it. A `&` without spaces is part of a name. | `81230-1W010 and 81230-1W030`, `1112159 & 1112222` → two numbers each; `K&N 81-0300` kept whole |
 | P3 | Keep what follows the last `:` | `VW:Part-No.: 5Q0.614.517.DS` → `5Q0614517DS` |
 | P4 | Remove space-separated words that are all letters and 4+ long. A hyphenated piece is not a word. | `NX61-2D251-BNA Left Rear Caliper` → `NX61-2D251-BNA`; `Braun part number 509541` → `509541`; `KDNR-66S01` kept whole |
 | P5 | Uppercase, remove everything but letters and digits | `5Q1 905 865` → `5Q1905865` |

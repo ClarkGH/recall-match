@@ -7,8 +7,8 @@ const KEY_LENGTH = { min: 5, max: 30 } as const;
 
 // P1: an unclosed "(" runs to the end; truncated fields leave those behind.
 const PARENS = /\([^)]*\)?/g;
-// P2
-const SEPARATORS = /[,;/]|\band\b/i;
+// P2: "&" only with spaces around it, so brand names like "K&N 81-0300" stay whole.
+const SEPARATORS = /[,;/]|\band\b|\s&\s/i;
 // P4
 const LONG_WORD = /^[A-Za-z]{4,}$/;
 
