@@ -97,11 +97,24 @@ The tuned cut-offs are **adopted** if, on `test`: Found + Quiet (as one share of
 **Call: keep the placeholders.** The tuned cut-offs lose two Found searches. Re-grading run 1's own scores at the tuned cut-offs gives the same 16/18, so drift didn't decide it.
 
 What it shows:
-- **Ranking is not the problem.** Every problem search has a right recall in its top 3.
+- **Ranking is not the problem.** Every problem search has a labeled recall in its top 3.
 - **No single cut-off separates right from wrong.** The lowest labeled best match is 0.653 ("keeps dying at red lights"), and the highest `none` best match is 0.673 ("car died in traffic" on a Corolla with no such recall). Any cut-off trades one for the other.
 - **Tuned "strong" sat just above "possible"** (0.687 vs 0.678), so it would have called nearly every result strong. 0.78 stays.
 - **Embeddings drift between calls.** The same query embedded twice scored up to 0.002 apart, enough to swap two near-tied recalls. `compare` warns about it.
 - **Hit@3 at 100% may mean the golden set is easy.** Claude drafted it from the recall texts; the review may change this.
+
+### After the first label review
+
+2026-12-15, golden v3: Clark has checked 20 of the 45 labels. Same cut-offs, run `eval/runs/2026-12-15-reviewed-labels.json`.
+
+| Search | Change | Why |
+|---|---|---|
+| Escape, "hybrid just quit going" | 24V330000: 1 → 2 | Hybrid software shifts to neutral and the car loses drive power |
+| Equinox, "engine revs but the car doesn't move" | 20V668000: 1 → 2 | A transmission leak can end in lost propulsion |
+| Escape, both backup camera searches | 26V123000: 2 → 1 | It flips the image, it doesn't blank it |
+| Jetta, "no low tire warning" | 22V815000: 2 → 1 | It only covers all four tires losing air at once |
+
+On `test`, Right stays **17/18** and nDCG@5 goes from 0.961 to 0.978. On `tune`, Hit@3 is now 13/14, because the Jetta search has no grade-2 recall left to find. Its related recall still ranks first.
 
 ## Tests
 
