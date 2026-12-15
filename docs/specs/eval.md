@@ -2,7 +2,7 @@
 
 The matcher is graded on a fixed list of 45 test searches, each with the recalls a person says it should find (`eval/golden.json`). A run makes every search, scores the results, and saves them as a file, so two versions can be compared fairly. The first use is setting the "possible" and "strong" cut-offs, which are placeholders today.
 
-**Status:** built 2026-12-11; decisions E1–E5 as recommended. Result below; waiting on Clark's look.
+**Status:** built 2026-12-11; decisions E1–E5 as recommended. Result below; labels reviewed by Clark 2026-12-15.
 **Depends on:** slice 2 (match core), the golden set (v2, 45 queries, all `reviewed: false`).
 
 ## Scope
@@ -101,11 +101,11 @@ What it shows:
 - **No single cut-off separates right from wrong.** The lowest labeled best match is 0.653 ("keeps dying at red lights"), and the highest `none` best match is 0.673 ("car died in traffic" on a Corolla with no such recall). Any cut-off trades one for the other.
 - **Tuned "strong" sat just above "possible"** (0.687 vs 0.678), so it would have called nearly every result strong. 0.78 stays.
 - **Embeddings drift between calls.** The same query embedded twice scored up to 0.002 apart, enough to swap two near-tied recalls. `compare` warns about it.
-- **Hit@3 at 100% may mean the golden set is easy.** Claude drafted it from the recall texts; the review may change this.
+- **Hit@3 at 100% may mean the golden set is easy.** Claude drafted it from the recall texts. The review below didn't change it.
 
-### After the first label review
+### After the label review
 
-2026-12-15, golden v3: Clark has checked 20 of the 45 labels. Same cut-offs, run `eval/runs/2026-12-15-reviewed-labels.json`.
+2026-12-15, golden v3: Clark has checked all 45 labels, and five changed. Same cut-offs, run `eval/runs/2026-12-15-all-labels-reviewed.json`. (`2026-12-15-reviewed-labels.json` is the same labels, partway through the review.)
 
 | Search | Change | Why |
 |---|---|---|

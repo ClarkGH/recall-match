@@ -2,7 +2,7 @@
 
 Tell it your car and a part number, or describe a problem in plain words, and it finds the NHTSA safety recalls that match. It uses NHTSA's public recall data. A missed match never means your car has no recall: always check your VIN at [nhtsa.gov/recalls](https://www.nhtsa.gov/recalls).
 
-**Status:** in progress. The search page, the eval viewer (`/evals`) and an MCP endpoint for AI assistants (`/mcp`) work locally. Not hosted, on purpose: see [the hosting plan](docs/hosting-plan.md) for how it would be and what's left.
+**Status:** done. The search page, the eval viewer (`/evals`) and an MCP endpoint for AI assistants (`/mcp`) work locally. Not hosted, on purpose: see [the hosting plan](docs/hosting-plan.md) for how it would be and what's left.
 
 ## Stack
 
